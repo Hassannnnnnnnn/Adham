@@ -80,6 +80,7 @@ NB.heroDefs = () => {
     <g id="eyesSad" opacity="0">${eye(-55, 'sL', '#3b2a3e', [15, 19], -1, [-6, -26])}${eye(55, 'sR', '#3b2a3e', [15, 19], 1, [-6, -26])}
       <path id="tear" d="M-80,-165 Q-90,-145 -80,-135 Q-70,-145 -80,-165Z" fill="#7ec8ff"/>
     </g>
+    <g id="eyesShock" opacity="0">${eye(-55, 'kL', '#2a1a14', [8, 10], -1, null)}${eye(55, 'kR', '#2a1a14', [8, 10], 1, null)}</g>
     <g id="eyesFire" opacity="0">
       <g id="flames"></g>
       ${eye(-55, 'fL', 'url(#fireIris)', [6, 26], -1, null)}${eye(55, 'fR', 'url(#fireIris)', [6, 26], 1, null)}
@@ -93,6 +94,7 @@ NB.heroDefs = () => {
     <!-- mouths -->
     <g id="mSmile"><path d="M-58,-138 Q-5,-92 56,-136" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
       <path d="M50,-146 Q60,-138 58,-126 M-52,-146 Q-62,-140 -60,-130" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/></g>
+    <ellipse id="mO" opacity="0" cx="0" cy="-116" rx="17" ry="22" fill="#7a2d2d" stroke="${C.ink}" stroke-width="6"/>
     <path id="mSad" opacity="0" d="M-26,-112 Q0,-132 26,-112" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>
     <g id="mGrit" opacity="0"><path d="M-45,-132 L45,-132 L34,-104 L-34,-104 Z" fill="#fff" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>
       <path d="M-40,-118 L40,-118 M-15,-132 L-13,-104 M15,-132 L13,-104" stroke="${C.ink}" stroke-width="3"/></g>
@@ -105,10 +107,12 @@ NB.setHero = (mood, t = 0) => {
   on('eyesNormal', mood === 'happy');
   on('eyesSad', mood === 'sad');
   on('eyesFire', mood === 'fire');
+  on('eyesShock', mood === 'shock');
+  on('mO', mood === 'shock');
   on('mSmile', mood === 'happy');
   on('mSad', mood === 'sad');
   on('mGrit', mood === 'fire');
-  const br = { happy: [10, -10, 4], sad: [-16, 16, 4], fire: [22, -22, 12] }[mood];
+  const br = { happy: [10, -10, 4], sad: [-16, 16, 4], fire: [22, -22, 12], shock: [-6, 6, -16] }[mood];
   $('browL').setAttribute('transform', `translate(0,${br[2]}) rotate(${br[0]} -56 -283)`);
   $('browR').setAttribute('transform', `translate(0,${br[2]}) rotate(${br[1]} 56 -283)`);
   // blink every ~3s while happy
@@ -143,7 +147,7 @@ NB.burger = (fill = true) => {
 };
 
 // food truck. sketch=true -> pencil lines with pathLength for draw-on.
-NB.truck = (sketch = false) => {
+NB.truck = (sketch = false, idp = '') => {
   const C = NB.C;
   const st = (fill) => sketch
     ? `fill="none" stroke="#3b3b55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="sk"`
@@ -153,7 +157,7 @@ NB.truck = (sketch = false) => {
     <path d="M290,-80 L290,-330 Q290,-360 320,-360 L400,-360 Q430,-360 440,-325 L470,-210 L470,-80 Z" ${st(C.ink)}/>
     <path d="M318,-330 L395,-330 Q410,-330 415,-315 L440,-220 L318,-220 Z" ${st('#9bd8ff')}/>
     <path d="M-330,-350 L170,-350 L170,-200 L-330,-200 Z" ${st('#2b2b40')}/>
-    <path id="awn" d="M-350,-360 L-350,-395 L190,-395 L190,-360 Q163,-330 136,-360 Q109,-330 82,-360 Q55,-330 28,-360 Q1,-330 -26,-360 Q-53,-330 -80,-360 Q-107,-330 -134,-360 Q-161,-330 -188,-360 Q-215,-330 -242,-360 Q-269,-330 -296,-360 Q-323,-330 -350,-360 Z" ${st(C.orange)}/>
+    <path d="M-350,-360 L-350,-395 L190,-395 L190,-360 Q163,-330 136,-360 Q109,-330 82,-360 Q55,-330 28,-360 Q1,-330 -26,-360 Q-53,-330 -80,-360 Q-107,-330 -134,-360 Q-161,-330 -188,-360 Q-215,-330 -242,-360 Q-269,-330 -296,-360 Q-323,-330 -350,-360 Z" ${st(C.orange)}/>
     <path d="M-350,-205 L190,-205 L190,-182 L-350,-182 Z" ${st('#c7c7d6')}/>
     <path d="M-400,-140 L470,-140 L470,-105 L-400,-105 Z" ${st(C.ink)}/>
     <path d="M-250,-530 L150,-530 L150,-430 L-250,-430 Z" ${st(C.ink)}/>
@@ -164,7 +168,7 @@ NB.truck = (sketch = false) => {
       <text x="-50" y="-458" text-anchor="middle" font-family="CairoL" font-weight="900" font-size="44" fill="${C.white}" letter-spacing="3">NOTCH BURGER</text>
       <image href="${NB.logoSrc}" x="-180" y="-760" width="260" height="260"/>
       <g transform="translate(-50,-270) scale(.38)">${NB.burger()}</g>
-      <circle id="headlight" cx="462" cy="-170" r="20" fill="#fff8c4" stroke="${C.ink}" stroke-width="6"/>`}
+      <circle id="headlight${idp}" cx="462" cy="-170" r="20" fill="#fff8c4" stroke="${C.ink}" stroke-width="6"/>`}
   </g>`;
 };
 

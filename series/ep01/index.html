@@ -16,6 +16,8 @@
          font-family: Cairo; font-weight: 900; opacity: 0; text-shadow: 0 6px 0 rgba(0,0,0,.35); }
   .big { font-family: Lalezar; font-weight: 400; }
   .pill { display: inline-block; padding: 18px 44px; border-radius: 999px; background: #1b1a1b; }
+  .bub { position: absolute; left: 250px; right: 250px; font-size: 42px; font-family: Cairo; font-weight: 900; opacity: 0; }
+  .bub span { padding: 16px 26px; border-radius: 26px; display: inline-block; }
 </style>
 <script src="../engine/lib.js"></script>
 </head>
@@ -32,13 +34,35 @@
     <radialGradient id="burst" cx="50%" cy="42%" r="70%">
       <stop offset="0" stop-color="#ffe082"/><stop offset=".35" stop-color="#e8461e"/><stop offset="1" stop-color="#8b0000"/>
     </radialGradient>
+    <radialGradient id="redGlow"><stop offset="0" stop-color="#ff1a1a"/><stop offset="1" stop-color="#ff1a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lampCone" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
   </defs>
   <g id="cam">
 
-  <!-- S0 hook -->
-  <g id="s0"><rect width="1080" height="1920" fill="#0b0b14"/>
-    <g id="s0burger" transform="translate(540,1180)">
-      <g id="s0b"></g>
+  <!-- FF: flash-forward, the truck gets towed -->
+  <g id="sf">
+    <rect width="1080" height="1920" fill="#0d0e1a"/>
+    <g id="cityF" fill="#191a2e"></g>
+    <rect x="0" y="1380" width="1080" height="540" fill="#1e1d26"/>
+    <g id="ffMove">
+      <g transform="translate(1060,1470)">
+        <path d="M-120,-80 L-120,-300 L80,-300 L160,-200 L160,-80 Z" fill="#3b3d4a" stroke="#000" stroke-width="9"/>
+        <path d="M-90,-270 L60,-270 L120,-200 L-90,-200 Z" fill="#7fa7c9" stroke="#000" stroke-width="7"/>
+        <path d="M-520,-80 L-120,-80 L-120,-150 L-520,-150 Z" fill="#2c2e38" stroke="#000" stroke-width="9"/>
+        <path d="M-200,-150 L-420,-420" stroke="#ffb300" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-420,-420 L-470,-300" stroke="#888" stroke-width="8" stroke-dasharray="14 8"/>
+        <circle cx="70" cy="-80" r="62" fill="#222" stroke="#000" stroke-width="8"/><circle cx="-330" cy="-80" r="62" fill="#222" stroke="#000" stroke-width="8"/>
+        <rect x="-40" y="-325" width="90" height="26" rx="8" fill="#ffb300"/>
+      </g>
+      <g transform="translate(330,1400) rotate(-9) scale(.64)"><g id="truckFF"></g></g>
+    </g>
+    <use href="#hero" id="ffHero" transform="translate(240,1900) scale(.9)"/>
+    <rect id="police" width="1080" height="1920" fill="#ff1a3c" opacity="0"/>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <g id="rew" opacity="0">
+      <g id="rewBars" fill="#fff"></g>
+      <path d="M640,860 L540,960 L640,1060 Z M540,860 L440,960 L540,1060 Z" fill="#fff"/>
     </g>
   </g>
 
@@ -69,7 +93,6 @@
     </g>
     <g id="arm">
       <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#2c2a2c" stroke-width="62" stroke-linecap="round"/>
-      <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#1b1a1b" stroke-width="74" stroke-linecap="round" opacity=".0"/>
       <circle cx="560" cy="1425" r="38" fill="#e9c197" stroke="#1b1a1b" stroke-width="6"/>
       <path d="M545,1440 L500,1520" stroke="#ffc43d" stroke-width="16" stroke-linecap="round"/>
       <path d="M500,1520 L492,1536" stroke="#1b1a1b" stroke-width="8" stroke-linecap="round"/>
@@ -143,33 +166,72 @@
     <use href="#hero" id="s6hero" transform="translate(150,1580) scale(.42)"/>
   </g>
 
+  <!-- S8 the shadow in the alley -->
+  <g id="s8">
+    <rect width="1080" height="1920" fill="#07070c"/>
+    <g id="bricks" fill="#14131c"></g>
+    <path d="M760,0 L760,1920" stroke="#1d1c27" stroke-width="30"/>
+    <path id="lampPost" d="M900,1920 L900,420 Q900,360 840,360 L760,360" fill="none" stroke="#2a2935" stroke-width="22"/>
+    <path id="cone" d="M760,370 L560,1700 L1000,1700 Z" fill="url(#lampCone)"/>
+    <g id="hood" transform="translate(470,1150)">
+      <path d="M-170,40 Q-190,-330 0,-370 Q190,-330 170,40 L270,800 L-270,800 Z" fill="#030305"/>
+      <ellipse cx="0" cy="-160" rx="100" ry="130" fill="#000"/>
+      <g id="redEyes">
+        <ellipse cx="-42" cy="-175" rx="60" ry="34" fill="url(#redGlow)" opacity=".7"/>
+        <ellipse cx="42" cy="-175" rx="60" ry="34" fill="url(#redGlow)" opacity=".7"/>
+        <path d="M-66,-182 L-20,-172 L-26,-164 L-62,-170 Z M66,-182 L20,-172 L26,-164 L62,-170 Z" fill="#ff3030"/>
+      </g>
+      <rect x="40" y="120" width="70" height="120" rx="12" fill="#9fd3ff" opacity=".9" transform="rotate(-12 75 180)"/>
+      <ellipse cx="60" cy="60" rx="120" ry="140" fill="#9fd3ff" opacity=".05" style="filter:blur(30px)"/>
+    </g>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+  </g>
+
+  <!-- S9 she gets the message -->
+  <g id="s9">
+    <rect id="s9bg" width="1080" height="1920" fill="#2d1b4e"/>
+    <g id="rays9" transform="translate(540,800)" opacity="0"></g>
+    <use href="#hero" id="s9hero" transform="translate(540,1560) scale(2.1)"/>
+    <rect id="redFlash" width="1080" height="1920" fill="#c40000" opacity="0"/>
+  </g>
+
   <!-- S7 end card -->
   <g id="s7">
     <rect width="1080" height="1920" fill="#1b1a1b"/>
     <g id="pattern" opacity=".10"></g>
-    <g id="endBurger" transform="translate(540,640)"><image href="../assets/logo.png" x="-330" y="-330" width="660" height="660"/></g>
+    <g id="endLogo" transform="translate(540,520)"><image href="../assets/logo.png" x="-260" y="-260" width="520" height="520"/></g>
+    <rect x="190" y="1080" width="700" height="26" rx="13" fill="#3a383a"/>
+    <rect id="bar" x="190" y="1080" width="0" height="26" rx="13" fill="#e8461e"/>
   </g>
   </g>
 </svg>
 
 <!-- captions -->
-<div class="cap" id="c0a" style="top:560px;font-size:54px;color:#ffc43d">نوتش برجر | الحكاية</div>
-<div class="cap" id="c0b" style="top:660px;font-size:40px;color:#9aa0c8">الحلقة 1: الحلم</div>
-<div class="cap big" id="c0c" style="top:820px;font-size:96px;line-height:1.3">كل حاجة كبيرة...</div>
-<div class="cap big" id="c0d" style="top:1440px;font-size:96px;line-height:1.3;color:#e8461e">بدأت بحاجة صغيرة</div>
+<div class="cap big" id="cf1" style="top:180px;font-size:150px;color:#fff;text-shadow:0 10px 0 #c40000">اتشالت العربية!!</div>
+<div class="cap" id="cf2" style="top:440px;font-size:58px"><span class="pill" style="background:#c40000">إزاي وصلت لهنا؟</span></div>
+<div class="cap big" id="cr" style="top:1140px;font-size:100px">نرجع للأول...</div>
 <div class="cap" id="c1" style="top:150px;font-size:60px"><span class="pill">أوضة صغيرة... وحلم كبير</span></div>
 <div class="cap" id="c2" style="top:1640px;font-size:64px"><span class="pill">عربية برجر... بتاعتي أنا</span></div>
-<div class="cap" id="b1" style="top:560px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1a1b"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">عربية برجر؟ هههههه</span></div>
-<div class="cap" id="b2" style="top:720px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1a1b"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">مستحيل تنجحي يا بنتي</span></div>
-<div class="cap" id="b3" style="top:880px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1a1b"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">شوفيلك شغلانة عِدلة</span></div>
-<div class="cap" id="b4" style="top:1060px;left:250px;right:250px;font-size:42px;text-align:left;color:#fff"><span style="background:#2e7d5b;padding:16px 26px;border-radius:26px;display:inline-block">طيب...</span></div>
+<div class="bub" id="b1" style="top:560px;text-align:right;color:#1b1a1b"><span style="background:#fff">عربية برجر؟ هههههه</span></div>
+<div class="bub" id="b2" style="top:720px;text-align:right;color:#1b1a1b"><span style="background:#fff">مستحيل تنجحي يا بنتي</span></div>
+<div class="bub" id="b3" style="top:880px;text-align:right;color:#1b1a1b"><span style="background:#fff">شوفيلك شغلانة عِدلة</span></div>
+<div class="bub" id="b4" style="top:1060px;text-align:left;color:#fff"><span style="background:#2e7d5b">طيب...</span></div>
 <div class="cap" id="c4" style="top:240px;font-size:64px;color:#c9cdf0">هما عندهم حق؟</div>
 <div class="cap big" id="c5" style="top:170px;font-size:150px;color:#fff;text-shadow:0 10px 0 #8b0000">لأ... هعملها!</div>
-<div class="cap big" id="c6" style="top:230px;font-size:110px">وهنا...</div>
-<div class="cap big" id="c6b" style="top:380px;font-size:110px;color:#ffc43d">بدأت الحكاية</div>
-<div class="cap big" id="c7a" style="top:1010px;font-size:150px;color:#fff;text-shadow:0 10px 0 #e8461e">نوتش برجر</div>
-<div class="cap" id="c7b" style="top:1250px;font-size:52px">الحلقة الجاية: <span style="color:#e8461e">أول يوم في الشارع</span></div>
-<div class="cap" id="c7c" style="top:1430px;font-size:54px"><span class="pill" style="background:#e8461e">تابعنا عشان ماتفوتكش الحكاية</span></div>
+<div class="cap big" id="c6" style="top:230px;font-size:110px">وأخيرًا...</div>
+<div class="cap big" id="c6b" style="top:380px;font-size:110px;color:#ffc43d">أول يوم!</div>
+<div class="cap" id="c8" style="top:200px;font-size:58px;color:#ff6a6a">بس في حد كان بيراقبها...</div>
+<div class="cap" id="notif" style="top:150px;left:70px;right:70px;text-align:right">
+  <div style="background:rgba(245,245,250,.97);color:#1b1a1b;border-radius:34px;padding:26px 34px;box-shadow:0 18px 40px rgba(0,0,0,.45)">
+    <div style="font-size:30px;color:#777;font-weight:700">رسالة · رقم مجهول</div>
+    <div style="font-size:52px">مش هتكملي أسبوع.</div>
+  </div>
+</div>
+<div class="cap big" id="c9" style="top:520px;font-size:170px;color:#fff;text-shadow:0 10px 0 #c40000">مين ده؟!</div>
+<div class="cap" id="c7a" style="top:880px;font-size:56px;color:#e8461e">الحلقة 1 من 30</div>
+<div class="cap big" id="c7b" style="top:1170px;font-size:84px;line-height:1.35">تفتكر مين اللي بعت الرسالة؟</div>
+<div class="cap" id="c7d" style="top:1310px;font-size:50px;color:#bdb8bd">اكتبها في الكومنت</div>
+<div class="cap" id="c7c" style="top:1480px;font-size:54px"><span class="pill" style="background:#e8461e">تابعنا عشان تعرف في الحلقة 2</span></div>
 </div>
 
 <script>
@@ -178,42 +240,61 @@ window.DURATION = 22;
 document.getElementById('defs').insertAdjacentHTML('beforeend', NB.heroDefs());
 const $ = (id) => document.getElementById(id);
 
-// static builds
-$('s0b').innerHTML = NB.burger();
+// ---- static builds ----
 $('sketchTruck').innerHTML = NB.truck(true);
 $('truck').innerHTML = NB.truck(false);
+$('truckFF').innerHTML = NB.truck(false, 'FF');
+const city = (el, seed, lit) => { let r = rand(seed), s = '', x = -20; while (x < 1100) { const w = 90 + r() * 120, h = 220 + r() * 380; s += `<rect x="${x}" y="${1380 - h}" width="${w}" height="${h}"/>`;
+    for (let wy = 1380 - h + 30; wy < 1340; wy += 60) for (let wx = x + 18; wx < x + w - 30; wx += 42) if (r() > lit) s += `<rect x="${wx}" y="${wy}" width="20" height="28" fill="#ffd27a" opacity=".7"/>`;
+    x += w + 6; } $(el).innerHTML = s; };
+city('city', 3, .55); city('cityF', 9, .85);
 { let r = rand(7), s = ''; for (let i = 0; i < 26; i++) s += `<circle cx="${130 + r() * 340}" cy="${280 + r() * 190}" r="${2 + r() * 4}" fill="#fff" data-p="${r() * 6}"/>`; $('stars').innerHTML = s; }
 { let s = ''; for (let y = -520; y < 560; y += 60) s += `<path d="M-470,${y} L470,${y}"/>`; $('grid').innerHTML = s; }
-{ let r = rand(3), s = '', x = -20; while (x < 1100) { const w = 90 + r() * 120, h = 220 + r() * 380; s += `<rect x="${x}" y="${1380 - h}" width="${w}" height="${h}"/>`;
-    for (let wy = 1380 - h + 30; wy < 1340; wy += 60) for (let wx = x + 18; wx < x + w - 30; wx += 42) if (r() > .55) s += `<rect x="${wx}" y="${wy}" width="20" height="28" fill="#ffd27a" opacity=".7"/>`;
-    x += w + 6; } $('city').innerHTML = s; }
 { let s = ''; for (let x = -40; x < 1100; x += 220) s += `<rect x="${x}" y="1690" width="120" height="16" rx="8"/>`; $('dash').innerHTML = s; }
+{ let s = ''; for (let y = 0; y < 1920; y += 70) for (let x = (y / 70) % 2 ? -60 : 0; x < 760; x += 150) s += `<rect x="${x + 4}" y="${y + 4}" width="140" height="60" rx="4"/>`; $('bricks').innerHTML = s; }
 { let r = rand(11), s = ''; for (let i = 0; i < 18; i++) s += `<g transform="translate(${r() * 1080},${r() * 1920}) rotate(${r() * 360}) scale(.35)">${NB.burger()}</g>`; $('pattern').innerHTML = s; }
 const raysSVG = (n, len, col) => { let s = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, w = 0.06; s += `<path d="M0,0 L${Math.cos(a - w) * len},${Math.sin(a - w) * len} L${Math.cos(a + w) * len},${Math.sin(a + w) * len}Z" fill="${col}"/>`; } return s; };
 $('rays').innerHTML = raysSVG(28, 1600, 'rgba(255,240,180,.35)');
 $('rays5').innerHTML = raysSVG(24, 1600, 'rgba(255,255,255,.25)');
+$('rays9').innerHTML = raysSVG(30, 1600, 'rgba(0,0,0,.35)');
 { let r = rand(5), s = ''; for (let i = 0; i < 60; i++) s += `<path d="M0,0 l-10,60" stroke="#7ea0ff" stroke-width="4" opacity=".5" data-x="${r() * 1100}" data-o="${r() * 1920}"/>`; $('rain').innerHTML = s; }
 const sk = [...document.querySelectorAll('#sketchTruck .sk')];
-sk.forEach((p) => { p.setAttribute('stroke-dasharray', '1 1'); });
+sk.forEach((p) => p.setAttribute('stroke-dasharray', '1 1'));
 
-const show = (id, o) => { const e = $(id); e.style ? (e.style.opacity = o) : 0; e.setAttribute && e.tagName !== 'DIV' && e.setAttribute('opacity', o); };
-const cap = (id, t, a, b, dy = 40) => { const v = vis(t, a, b, .25), e = $(id); e.style.opacity = v; e.style.transform = `translateY(${(1 - easeOut(clamp((t - a) / .35))) * dy}px)`; };
+const cap = (id, t, a, b, dy = 40) => { const v = vis(t, a, b, .2), e = $(id); e.style.opacity = v; e.style.transform = `translateY(${(1 - easeOut(clamp((t - a) / .3))) * dy}px)`; };
+const pop = (id, t, a, b, rot = 0) => { const e = $(id), v = vis(t, a, b, .1), p = backOut(prog(t, a, a + .3)); e.style.opacity = v; e.style.transform = `scale(${.4 + .6 * p}) rotate(${rot}deg)`; };
+
+// ---- the flash-forward, drawn at its own time (so the rewind can play it backwards) ----
+const drawFF = (f) => {
+  NB.setHero('sad', f);
+  $('ffMove').setAttribute('transform', `translate(${f * 70},0)`);
+  $('ffHero').setAttribute('transform', `translate(${250 + Math.sin(f * 30) * 6},1870) scale(1)`);
+  $('police').setAttribute('opacity', .1 + .18 * (Math.sin(f * 14) > 0 ? 1 : 0));
+  $('police').setAttribute('fill', Math.sin(f * 7) > 0 ? '#ff1a3c' : '#1a5cff');
+  const hl = $('headlightFF'); if (hl) hl.setAttribute('fill', '#9a9070');
+};
 
 window.render = (t) => {
-  // scene windows
-  const S = { s0: [0, 3.1], s1: [3.0, 6.1], s2: [6.0, 9.1], s3: [9.0, 11.3], s4: [11.2, 13.9], s5: [13.8, 15.8], s6: [15.6, 19.0], s7: [18.9, 22.5] };
-  for (const k in S) $(k).setAttribute('opacity', vis(t, S[k][0], S[k][1], .15));
+  const S = { sf: [0, 3.0], s1: [2.95, 5.7], s2: [5.6, 8.05], s3: [8.0, 10.1], s4: [10.0, 12.7], s5: [12.6, 14.1], s6: [14.0, 17.1], s8: [17.0, 18.3], s9: [18.2, 19.7], s7: [19.6, 22.5] };
+  for (const k in S) $(k).setAttribute('opacity', vis(t, S[k][0], S[k][1], .1));
   let camT = '';
 
-  // S0 hook
-  cap('c0a', t, 0.1, 2.9, 0); cap('c0b', t, 0.3, 2.9, 0);
-  cap('c0c', t, 0.5, 2.9); cap('c0d', t, 1.6, 2.9);
-  { const p = backOut(prog(t, 1.0, 1.6)); $('s0burger').setAttribute('transform', `translate(540,1180) scale(${0.1 + p * 0.9}) rotate(${Math.sin(t * 3) * 4})`); }
+  // FF + rewind
+  if (t < 3.05) {
+    const rewinding = t > 2.2;
+    const f = rewinding ? Math.max(0, 2.2 - (t - 2.2) * 2.8) : t;
+    drawFF(f);
+    $('rew').setAttribute('opacity', rewinding ? 1 : 0);
+    if (rewinding) { const r = rand(Math.floor(t * 30) + 1); let s = ''; for (let i = 0; i < 9; i++) s += `<rect x="0" y="${r() * 1920}" width="1080" height="${4 + r() * 18}" opacity="${.15 + r() * .35}"/>`; $('rewBars').innerHTML = s; }
+    camT = `translate(540,1100) scale(${1.15 - f * .04}) translate(-540,-1100) translate(${rewinding ? Math.sin(t * 80) * 10 : Math.sin(t * 50) * 4},0)`;
+  }
+  pop('cf1', t, 0.1, 2.15, -3); cap('cf2', t, 0.9, 2.15);
+  cap('cr', t, 2.25, 2.95, 0);
 
   // S1 room
-  if (t > 2.9 && t < 6.2) {
+  if (t > 2.9 && t < 5.8) {
     NB.setHero('happy', t);
-    const k = prog(t, 3, 6.1);
+    const k = prog(t, 3, 5.7);
     $('s1hero').setAttribute('transform', `translate(540,${1240 + Math.sin(t * 2.4) * 6}) scale(.95)`);
     $('arm').setAttribute('transform', `translate(${Math.sin(t * 11) * 14},${Math.cos(t * 13) * 8})`);
     $('miniSketch').setAttribute('stroke-dashoffset', 1 - k);
@@ -221,11 +302,11 @@ window.render = (t) => {
     document.querySelectorAll('#stars circle').forEach((c) => c.setAttribute('opacity', .4 + .6 * Math.abs(Math.sin(t * 2 + +c.dataset.p))));
     camT = `translate(540,960) scale(${1 + k * .08}) translate(-540,-960)`;
   }
-  cap('c1', t, 3.2, 6.0);
+  cap('c1', t, 3.1, 5.6);
 
   // S2 paper
-  if (t > 5.9 && t < 9.2) {
-    const k = prog(t, 6.1, 8.3), n = sk.length;
+  if (t > 5.5 && t < 8.1) {
+    const k = prog(t, 5.7, 7.3), n = sk.length;
     let tip = [0, 0];
     sk.forEach((p, i) => {
       const lp = clamp(k * n - i);
@@ -233,72 +314,97 @@ window.render = (t) => {
       if (lp > 0 && lp < 1) { const L = p.getTotalLength(), pt = p.getPointAtLength(L * lp), m = p.getCTM(); const sp = new DOMPoint(pt.x, pt.y).matrixTransform(m); tip = [sp.x, sp.y]; }
     });
     if (k >= 1) tip = [700 + Math.sin(t * 20) * 30, 640];
-    const tt = prog(t, 8.2, 8.7);
+    const tt = prog(t, 7.25, 7.6);
     $('sketchTitle').setAttribute('opacity', tt); $('sketchTitle').setAttribute('fill', `rgba(230,57,70,${tt})`);
-    $('star1').setAttribute('opacity', prog(t, 8.6, 8.8));
+    $('star1').setAttribute('opacity', prog(t, 7.55, 7.7));
     if (tip[0]) $('pencil').setAttribute('transform', `translate(${tip[0]},${tip[1]}) rotate(25)`);
-    camT = `translate(540,960) scale(${1.06 - prog(t, 6, 9) * .06}) translate(-540,-960)`;
+    camT = `translate(540,960) scale(${1.06 - prog(t, 5.6, 8) * .06}) translate(-540,-960)`;
   }
-  cap('c2', t, 6.3, 9.0);
+  cap('c2', t, 5.8, 8.0);
 
   // S3 phone
-  if (t > 8.9 && t < 11.4) {
-    const buzz = [9.25, 9.85, 10.45].some((b) => t > b && t < b + .18);
+  if (t > 7.9 && t < 10.2) {
+    const buzz = [8.2, 8.7, 9.2].some((b) => t > b && t < b + .18);
     $('phone').setAttribute('transform', `translate(${540 + (buzz ? Math.sin(t * 160) * 14 : 0)},960)`);
   }
-  [['b1', 9.25], ['b2', 9.85], ['b3', 10.45], ['b4', 10.85]].forEach(([id, a]) => {
-    const e = $(id), v = vis(t, a, 11.25, .12), p = backOut(prog(t, a, a + .3));
+  [['b1', 8.2], ['b2', 8.7], ['b3', 9.2], ['b4', 9.6]].forEach(([id, a]) => {
+    const e = $(id), v = vis(t, a, 10.05, .1), p = backOut(prog(t, a, a + .3));
     e.style.opacity = v; e.style.transform = `scale(${.3 + .7 * p})`; e.style.transformOrigin = id === 'b4' ? 'left center' : 'right center';
   });
 
   // S4 sad -> fire
-  if (t > 11.1 && t < 14) {
-    const fire = t >= 12.45;
+  if (t > 9.9 && t < 12.8) {
+    const fire = t >= 11.0;
     NB.setHero(fire ? 'fire' : 'sad', t);
     $('s4bg').setAttribute('fill', fire ? '#c62828' : '#1e2140');
     $('rays').setAttribute('opacity', fire ? 1 : 0);
     $('rays').setAttribute('transform', `translate(540,800) rotate(${t * 40}) scale(${1 + Math.sin(t * 30) * .03})`);
     $('rain').setAttribute('opacity', fire ? 0 : 1);
     document.querySelectorAll('#rain path').forEach((p) => p.setAttribute('transform', `translate(${+p.dataset.x},${(+p.dataset.o + t * 1800) % 1980 - 60})`));
-    const zoom = fire ? 2.3 + easeOut(prog(t, 12.45, 12.8)) * .35 : 2.3 + prog(t, 11.2, 12.45) * .15;
-    const sh = fire && t < 13.0 ? Math.sin(t * 90) * 18 : 0;
+    const zoom = fire ? 2.3 + easeOut(prog(t, 11, 11.3)) * .35 : 2.3 + prog(t, 10, 11) * .15;
+    const sh = fire && t < 11.5 ? Math.sin(t * 90) * 18 : 0;
     $('s4hero').setAttribute('transform', `translate(${540 + sh},${1520 + (fire ? 40 : 0)}) scale(${zoom})`);
   }
-  cap('c4', t, 11.35, 12.4, 0);
-  { const e = $('c5'), v = vis(t, 12.5, 13.85, .1), p = backOut(prog(t, 12.5, 12.8)); e.style.opacity = v; e.style.transform = `scale(${.4 + .6 * p}) rotate(-4deg)`; }
+  cap('c4', t, 10.1, 10.95, 0);
+  pop('c5', t, 11.05, 12.6, -4);
 
   // S5 key
-  if (t > 13.7 && t < 15.9) {
-    const k = easeOut(prog(t, 13.8, 14.4));
+  if (t > 12.5 && t < 14.2) {
+    const k = easeOut(prog(t, 12.6, 13.1));
     $('key').setAttribute('transform', `translate(540,${900 - (1 - k) * 600}) rotate(${(1 - k) * -200 + Math.sin(t * 6) * 4}) scale(${.6 + .4 * k})`);
-    const f = easeInOut(prog(t, 14.45, 14.95));
+    const f = easeInOut(prog(t, 13.1, 13.45));
     $('fist').setAttribute('transform', `translate(540,${1900 - f * 830})`);
     $('rays5').setAttribute('transform', `translate(540,900) rotate(${-t * 50})`);
-    $('flash').setAttribute('opacity', prog(t, 15.05, 15.4) * (1 - prog(t, 15.5, 15.8)) + (t > 15.4 ? .0 : 0));
+    $('flash').setAttribute('opacity', prog(t, 13.6, 13.85) * (1 - prog(t, 13.9, 14.1)));
   }
 
   // S6 dawn street
-  if (t > 15.5 && t < 19.1) {
+  if (t > 13.9 && t < 17.2) {
     NB.setHero('happy', t);
-    const k = prog(t, 15.6, 19);
+    const k = prog(t, 14, 17.1);
     $('sun').setAttribute('cy', 1180 - easeOut(k) * 380);
-    const on = t > 16.4 && !(t > 16.55 && t < 16.7);
+    const on = t > 14.6 && !(t > 14.75 && t < 14.9);
     $('headlight').setAttribute('fill', on ? '#fffde0' : '#9a9070');
     $('beam').setAttribute('opacity', on ? 1 : 0);
     $('truckWrap').setAttribute('transform', `translate(470,${1470 + Math.sin(t * 5) * 3}) scale(.82)`);
     $('s6hero').setAttribute('transform', `translate(150,${1580 - Math.abs(Math.sin(t * 6)) * 18}) scale(.42)`);
     camT = `translate(540,1200) scale(${1.12 - easeOut(k) * .12}) translate(-540,-1200)`;
   }
-  cap('c6', t, 16.0, 18.9); cap('c6b', t, 16.7, 18.9);
+  cap('c6', t, 14.3, 17.0); cap('c6b', t, 14.8, 17.0);
+
+  // S8 the shadow
+  if (t > 16.9 && t < 18.4) {
+    const k = prog(t, 17, 18.3);
+    const flick = (Math.sin(t * 37) + Math.sin(t * 53)) > 1.3 ? .2 : 1;
+    $('cone').setAttribute('opacity', flick);
+    $('redEyes').setAttribute('opacity', t > 17.45 ? .6 + .4 * Math.abs(Math.sin(t * 5)) : 0);
+    camT = `translate(470,980) scale(${1 + easeIn(k) * .35}) translate(-470,-980)`;
+  }
+  cap('c8', t, 17.05, 18.25, 0);
+
+  // S9 she reads the message
+  if (t > 18.1 && t < 19.8) {
+    const shock = t > 18.85;
+    NB.setHero(shock ? 'shock' : 'happy', t);
+    $('s9bg').setAttribute('fill', shock ? '#3a0a0a' : '#2d1b4e');
+    $('rays9').setAttribute('opacity', shock ? 1 : 0);
+    $('rays9').setAttribute('transform', `translate(540,800) rotate(${t * 30})`);
+    const z = shock ? 2.1 + easeOut(prog(t, 18.85, 19.05)) * .5 : 2.1;
+    $('s9hero').setAttribute('transform', `translate(${540 + (shock && t < 19.2 ? Math.sin(t * 90) * 14 : 0)},${1560 + (shock ? 60 : 0)}) scale(${z})`);
+    $('redFlash').setAttribute('opacity', shock ? Math.max(0, .55 - (t - 18.85) * 2) : 0);
+  }
+  { const e = $('notif'), v = vis(t, 18.35, 19.65, .1), p = easeOut(prog(t, 18.35, 18.6)); e.style.opacity = v; e.style.transform = `translateY(${(1 - p) * -260}px)`; }
+  pop('c9', t, 18.9, 19.65, -3);
 
   // S7 end card
-  if (t > 18.8) {
-    const p = backOut(prog(t, 19.0, 19.5));
-    $('endBurger').setAttribute('transform', `translate(540,${640 + Math.sin(t * 4) * 12}) scale(${p}) rotate(${Math.sin(t * 2.5) * 3})`);
-    $('pattern').setAttribute('transform', `translate(0,${-(t - 18.8) * 40})`);
+  if (t > 19.5) {
+    const p = backOut(prog(t, 19.7, 20.1));
+    $('endLogo').setAttribute('transform', `translate(540,${520 + Math.sin(t * 4) * 10}) scale(${p}) rotate(${Math.sin(t * 2.5) * 3})`);
+    $('pattern').setAttribute('transform', `translate(0,${-(t - 19.6) * 40})`);
+    $('bar').setAttribute('width', 700 / 30 * easeOut(prog(t, 20.0, 20.5)));
   }
-  cap('c7a', t, 19.2, 23); cap('c7b', t, 19.7, 23); cap('c7c', t, 20.2, 23);
-  { const e = $('c7c'); if (t > 20.6) e.style.transform = `scale(${1 + Math.sin(t * 6) * .04})`; }
+  cap('c7a', t, 19.85, 23); cap('c7b', t, 20.1, 23); cap('c7d', t, 20.35, 23); cap('c7c', t, 20.6, 23);
+  { const e = $('c7c'); if (t > 21) e.style.transform = `scale(${1 + Math.sin(t * 6) * .04})`; }
 
   $('cam').setAttribute('transform', camT);
 };

@@ -39,9 +39,10 @@ def note(m): return 440 * 2 ** ((m - 69) / 12)
 bpm = 92; beat = 60 / bpm
 calm = cfg.get('calm_until', D)
 end_music = cfg.get('music_end', D)
+start_music = cfg.get('music_start', 0.0)
 # progression Am F C G (minor-ish, hopeful)
 prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
-t = 0.0; bar = 0
+t = start_music; bar = 0
 while t < end_music:
     ch = prog[bar % 4]
     d = beat * 4
@@ -109,9 +110,32 @@ def sfx(kind, d=None):
         return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.4 + lowpass(rng.standard_normal(n), .2) * .5) * (tt / d) ** 2
     if kind == 'click':
         n = int(0.03 * SR); return rng.standard_normal(n) * np.exp(-np.arange(n) / SR * 200)
+    if kind == 'siren':
+        d = d or 2.0; tt = np.arange(int(d * SR)) / SR
+        f = np.where((tt * 2.2) % 1 < .5, 680, 960)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 * env(len(tt), 0.05, 0.3)
+    if kind == 'rewind':
+        d = d or 0.8; n = int(d * SR); tt = np.arange(n) / SR
+        f = 2400 - 1800 * tt / d + 300 * np.sin(2 * np.pi * 18 * tt)
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .35 + (rng.standard_normal(n) - lowpass(rng.standard_normal(n), .3)) * .25) * env(n, .02, .1)
+    if kind == 'sting':
+        out = 0
+        for m in [36, 37, 48, 49, 55]:
+            out = out + tone(note(m), 1.6, 'saw')
+        out = lowpass(out, .08) * np.exp(-np.arange(len(out)) / SR * 1.8)
+        return out * .5 + sfx('boom', 1.6)[:len(out)] * .7
+    if kind == 'drone':
+        d = d or 3.0; tt = np.arange(int(d * SR)) / SR
+        x = tone(note(33), d, 'saw') + tone(note(33) * 1.01, d, 'saw')
+        return lowpass(x, .03) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.5 * tt)) * env(len(tt), .4, .6)
+    if kind == 'heart':
+        n = int(0.5 * SR); tt = np.arange(n) / SR
+        b = np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 18)
+        out = np.zeros(n); out += b; k = int(.18 * SR); out[k:] += b[:n - k] * .7
+        return out
     raise ValueError(kind)
 
-gains = {'whoosh': .35, 'boom': .9, 'buzz': .5, 'pop': .35, 'pencil': .5, 'sparkle': .35, 'riser': .35, 'click': .6}
+gains = {'siren': .25, 'rewind': .5, 'sting': .9, 'drone': .5, 'heart': .9, 'whoosh': .35, 'boom': .9, 'buzz': .5, 'pop': .35, 'pencil': .5, 'sparkle': .35, 'riser': .35, 'click': .6}
 for c in cfg['sfx']:
     t0, kind = c[0], c[1]; d = c[2] if len(c) > 2 else None
     add(sfx(kind, d), t0, gains[kind])
