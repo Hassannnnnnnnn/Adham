@@ -15,7 +15,7 @@
   .cap { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
          font-family: Cairo; font-weight: 900; opacity: 0; text-shadow: 0 6px 0 rgba(0,0,0,.35); }
   .big { font-family: Lalezar; font-weight: 400; }
-  .pill { display: inline-block; padding: 18px 44px; border-radius: 999px; background: #1b1b2f; }
+  .pill { display: inline-block; padding: 18px 44px; border-radius: 999px; background: #1b1a1b; }
 </style>
 <script src="../engine/lib.js"></script>
 </head>
@@ -30,7 +30,7 @@
       <stop offset="0" stop-color="#2d1b4e"/><stop offset=".45" stop-color="#b8487a"/><stop offset=".75" stop-color="#ff8f3d"/><stop offset="1" stop-color="#ffd27a"/>
     </linearGradient>
     <radialGradient id="burst" cx="50%" cy="42%" r="70%">
-      <stop offset="0" stop-color="#ffe082"/><stop offset=".35" stop-color="#ff6b1a"/><stop offset="1" stop-color="#8b0000"/>
+      <stop offset="0" stop-color="#ffe082"/><stop offset=".35" stop-color="#e8461e"/><stop offset="1" stop-color="#8b0000"/>
     </radialGradient>
   </defs>
   <g id="cam">
@@ -51,7 +51,7 @@
     <g id="stars"></g>
     <g transform="translate(800,420) rotate(4)">
       <rect x="-120" y="-150" width="240" height="300" fill="#fff4e0"/>
-      <g transform="translate(0,10) scale(.55)" opacity=".85" id="posterBurger"></g>
+      <image href="../assets/logo.png" x="-105" y="-140" width="210" height="210"/>
       <text x="0" y="125" text-anchor="middle" font-family="Lalezar" font-size="44" fill="#e63946">قريبًا</text>
     </g>
     <circle cx="880" cy="1180" r="380" fill="url(#lampGlow)" id="glow"/>
@@ -59,7 +59,7 @@
     <rect x="0" y="1360" width="1080" height="560" fill="#6b4226"/>
     <rect x="0" y="1350" width="1080" height="34" fill="#8a5a36"/>
     <path d="M830,1352 L870,1200 L800,1140" fill="none" stroke="#2b2b40" stroke-width="16" stroke-linecap="round"/>
-    <path d="M740,1150 L860,1110 L880,1170 Z" fill="#ffc43d" stroke="#1b1b2f" stroke-width="6"/>
+    <path d="M740,1150 L860,1110 L880,1170 Z" fill="#ffc43d" stroke="#1b1a1b" stroke-width="6"/>
     <g transform="translate(470,1470) rotate(-6)">
       <rect x="-210" y="-90" width="420" height="190" fill="#fffdf6" stroke="#ddd" stroke-width="3"/>
       <g transform="translate(20,60) scale(.22)">
@@ -68,11 +68,11 @@
       </g>
     </g>
     <g id="arm">
-      <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#fff4e0" stroke-width="62" stroke-linecap="round"/>
-      <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#1b1b2f" stroke-width="74" stroke-linecap="round" opacity=".0"/>
-      <circle cx="560" cy="1425" r="38" fill="#ffd9b8" stroke="#1b1b2f" stroke-width="6"/>
+      <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#2c2a2c" stroke-width="62" stroke-linecap="round"/>
+      <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#1b1a1b" stroke-width="74" stroke-linecap="round" opacity=".0"/>
+      <circle cx="560" cy="1425" r="38" fill="#e9c197" stroke="#1b1a1b" stroke-width="6"/>
       <path d="M545,1440 L500,1520" stroke="#ffc43d" stroke-width="16" stroke-linecap="round"/>
-      <path d="M500,1520 L492,1536" stroke="#1b1b2f" stroke-width="8" stroke-linecap="round"/>
+      <path d="M500,1520 L492,1536" stroke="#1b1a1b" stroke-width="8" stroke-linecap="round"/>
     </g>
   </g>
 
@@ -87,9 +87,9 @@
       <path id="star1" d="M330,-430 l18,40 44,4 -33,29 10,43 -39,-23 -39,23 10,-43 -33,-29 44,-4z" fill="none" stroke="#ffb300" stroke-width="6" opacity="0"/>
     </g>
     <g id="pencil">
-      <path d="M0,0 L40,-150 L80,-140 L40,10 Z" fill="#ffc43d" stroke="#1b1b2f" stroke-width="6"/>
-      <path d="M0,0 L40,10 L8,40 Z" fill="#f5deb3" stroke="#1b1b2f" stroke-width="5"/>
-      <path d="M40,-150 L80,-140 L86,-170 L46,-180 Z" fill="#ff8a8a" stroke="#1b1b2f" stroke-width="5"/>
+      <path d="M0,0 L40,-150 L80,-140 L40,10 Z" fill="#ffc43d" stroke="#1b1a1b" stroke-width="6"/>
+      <path d="M0,0 L40,10 L8,40 Z" fill="#f5deb3" stroke="#1b1a1b" stroke-width="5"/>
+      <path d="M40,-150 L80,-140 L86,-170 L46,-180 Z" fill="#ff8a8a" stroke="#1b1a1b" stroke-width="5"/>
     </g>
   </g>
 
@@ -99,7 +99,7 @@
     <g id="phone" transform="translate(540,960)">
       <rect x="-300" y="-560" width="600" height="1120" rx="70" fill="#0b0b14" stroke="#3a3f6e" stroke-width="10"/>
       <rect x="-268" y="-500" width="536" height="1000" rx="30" fill="#e9edf5"/>
-      <rect x="-268" y="-500" width="536" height="110" fill="#1b1b2f"/>
+      <rect x="-268" y="-500" width="536" height="110" fill="#1b1a1b"/>
       <text x="0" y="-428" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="40" fill="#fff">جروب الشلة</text>
     </g>
   </g>
@@ -117,15 +117,15 @@
     <rect width="1080" height="1920" fill="url(#burst)"/>
     <g id="rays5" transform="translate(540,900)"></g>
     <g id="key" transform="translate(540,900)">
-      <circle cx="-150" cy="0" r="110" fill="#ffc43d" stroke="#1b1b2f" stroke-width="14"/>
-      <circle cx="-150" cy="0" r="45" fill="#ff6b1a" stroke="#1b1b2f" stroke-width="10"/>
-      <path d="M-45,-28 L260,-28 L260,28 L230,28 L230,85 L190,85 L190,28 L150,28 L150,65 L115,65 L115,28 L-45,28 Z" fill="#ffc43d" stroke="#1b1b2f" stroke-width="14" stroke-linejoin="round"/>
-      <rect x="-210" y="130" width="120" height="56" rx="14" fill="#e63946" stroke="#1b1b2f" stroke-width="8" transform="rotate(12 -150 150)"/>
+      <circle cx="-150" cy="0" r="110" fill="#ffc43d" stroke="#1b1a1b" stroke-width="14"/>
+      <circle cx="-150" cy="0" r="45" fill="#e8461e" stroke="#1b1a1b" stroke-width="10"/>
+      <path d="M-45,-28 L260,-28 L260,28 L230,28 L230,85 L190,85 L190,28 L150,28 L150,65 L115,65 L115,28 L-45,28 Z" fill="#ffc43d" stroke="#1b1a1b" stroke-width="14" stroke-linejoin="round"/>
+      <rect x="-210" y="130" width="120" height="56" rx="14" fill="#e63946" stroke="#1b1a1b" stroke-width="8" transform="rotate(12 -150 150)"/>
     </g>
     <g id="fist" transform="translate(540,1700)">
-      <path d="M-170,0 L-150,-210 Q-140,-260 -80,-262 L120,-262 Q180,-260 185,-200 L190,-60 Q190,0 140,0 Z" fill="#ffd9b8" stroke="#1b1b2f" stroke-width="12"/>
-      <path d="M-100,-262 L-100,-170 M-20,-262 L-20,-170 M60,-262 L60,-170" stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"/>
-      <path d="M-170,0 L-200,400 L170,400 L140,0 Z" fill="#fff4e0" stroke="#1b1b2f" stroke-width="12"/>
+      <path d="M-170,0 L-150,-210 Q-140,-260 -80,-262 L120,-262 Q180,-260 185,-200 L190,-60 Q190,0 140,0 Z" fill="#e9c197" stroke="#1b1a1b" stroke-width="12"/>
+      <path d="M-100,-262 L-100,-170 M-20,-262 L-20,-170 M60,-262 L60,-170" stroke="#1b1a1b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-170,0 L-200,400 L170,400 L140,0 Z" fill="#2c2a2c" stroke="#1b1a1b" stroke-width="12"/>
     </g>
     <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
   </g>
@@ -145,9 +145,9 @@
 
   <!-- S7 end card -->
   <g id="s7">
-    <rect width="1080" height="1920" fill="#ff6b1a"/>
-    <g id="pattern" opacity=".12"></g>
-    <g id="endBurger" transform="translate(540,640)"></g>
+    <rect width="1080" height="1920" fill="#1b1a1b"/>
+    <g id="pattern" opacity=".10"></g>
+    <g id="endBurger" transform="translate(540,640)"><image href="../assets/logo.png" x="-330" y="-330" width="660" height="660"/></g>
   </g>
   </g>
 </svg>
@@ -156,20 +156,20 @@
 <div class="cap" id="c0a" style="top:560px;font-size:54px;color:#ffc43d">نوتش برجر | الحكاية</div>
 <div class="cap" id="c0b" style="top:660px;font-size:40px;color:#9aa0c8">الحلقة 1: الحلم</div>
 <div class="cap big" id="c0c" style="top:820px;font-size:96px;line-height:1.3">كل حاجة كبيرة...</div>
-<div class="cap big" id="c0d" style="top:1440px;font-size:96px;line-height:1.3;color:#ff6b1a">بدأت بحاجة صغيرة</div>
+<div class="cap big" id="c0d" style="top:1440px;font-size:96px;line-height:1.3;color:#e8461e">بدأت بحاجة صغيرة</div>
 <div class="cap" id="c1" style="top:150px;font-size:60px"><span class="pill">أوضة صغيرة... وحلم كبير</span></div>
 <div class="cap" id="c2" style="top:1640px;font-size:64px"><span class="pill">عربية برجر... بتاعتي أنا</span></div>
-<div class="cap" id="b1" style="top:560px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1b2f"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">عربية برجر؟ هههههه</span></div>
-<div class="cap" id="b2" style="top:720px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1b2f"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">مستحيل تنجح يا ابني</span></div>
-<div class="cap" id="b3" style="top:880px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1b2f"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">شوفلك شغلانة عِدلة</span></div>
+<div class="cap" id="b1" style="top:560px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1a1b"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">عربية برجر؟ هههههه</span></div>
+<div class="cap" id="b2" style="top:720px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1a1b"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">مستحيل تنجحي يا بنتي</span></div>
+<div class="cap" id="b3" style="top:880px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1a1b"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">شوفيلك شغلانة عِدلة</span></div>
 <div class="cap" id="b4" style="top:1060px;left:250px;right:250px;font-size:42px;text-align:left;color:#fff"><span style="background:#2e7d5b;padding:16px 26px;border-radius:26px;display:inline-block">طيب...</span></div>
 <div class="cap" id="c4" style="top:240px;font-size:64px;color:#c9cdf0">هما عندهم حق؟</div>
 <div class="cap big" id="c5" style="top:170px;font-size:150px;color:#fff;text-shadow:0 10px 0 #8b0000">لأ... هعملها!</div>
 <div class="cap big" id="c6" style="top:230px;font-size:110px">وهنا...</div>
 <div class="cap big" id="c6b" style="top:380px;font-size:110px;color:#ffc43d">بدأت الحكاية</div>
-<div class="cap big" id="c7a" style="top:940px;font-size:190px;color:#1b1b2f;text-shadow:0 10px 0 #ffc43d">نوتش برجر</div>
-<div class="cap" id="c7b" style="top:1220px;font-size:52px">الحلقة الجاية: <span style="color:#1b1b2f">أول يوم في الشارع</span></div>
-<div class="cap" id="c7c" style="top:1430px;font-size:54px"><span class="pill">تابعنا عشان ماتفوتكش الحكاية</span></div>
+<div class="cap big" id="c7a" style="top:1010px;font-size:150px;color:#fff;text-shadow:0 10px 0 #e8461e">نوتش برجر</div>
+<div class="cap" id="c7b" style="top:1250px;font-size:52px">الحلقة الجاية: <span style="color:#e8461e">أول يوم في الشارع</span></div>
+<div class="cap" id="c7c" style="top:1430px;font-size:54px"><span class="pill" style="background:#e8461e">تابعنا عشان ماتفوتكش الحكاية</span></div>
 </div>
 
 <script>
@@ -180,10 +180,8 @@ const $ = (id) => document.getElementById(id);
 
 // static builds
 $('s0b').innerHTML = NB.burger();
-$('posterBurger').innerHTML = NB.burger();
 $('sketchTruck').innerHTML = NB.truck(true);
 $('truck').innerHTML = NB.truck(false);
-$('endBurger').innerHTML = NB.burger();
 { let r = rand(7), s = ''; for (let i = 0; i < 26; i++) s += `<circle cx="${130 + r() * 340}" cy="${280 + r() * 190}" r="${2 + r() * 4}" fill="#fff" data-p="${r() * 6}"/>`; $('stars').innerHTML = s; }
 { let s = ''; for (let y = -520; y < 560; y += 60) s += `<path d="M-470,${y} L470,${y}"/>`; $('grid').innerHTML = s; }
 { let r = rand(3), s = '', x = -20; while (x < 1100) { const w = 90 + r() * 120, h = 220 + r() * 380; s += `<rect x="${x}" y="${1380 - h}" width="${w}" height="${h}"/>`;
@@ -296,7 +294,7 @@ window.render = (t) => {
   // S7 end card
   if (t > 18.8) {
     const p = backOut(prog(t, 19.0, 19.5));
-    $('endBurger').setAttribute('transform', `translate(540,${640 + Math.sin(t * 4) * 16}) scale(${p * 1.5}) rotate(${Math.sin(t * 2.5) * 5})`);
+    $('endBurger').setAttribute('transform', `translate(540,${640 + Math.sin(t * 4) * 12}) scale(${p}) rotate(${Math.sin(t * 2.5) * 3})`);
     $('pattern').setAttribute('transform', `translate(0,${-(t - 18.8) * 40})`);
   }
   cap('c7a', t, 19.2, 23); cap('c7b', t, 19.7, 23); cap('c7c', t, 20.2, 23);
