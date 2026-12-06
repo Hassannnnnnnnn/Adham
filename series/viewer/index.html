@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نوتش برجر: الحكاية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap">
+<style>
+/* VOICE: playful, proud street-food brand
+   IDEA: the logo's black badge with flames
+   PICTURE: the episode itself, a phone-sized reel
+   COLOUR and TYPE: logo black, flame orange, white; Lalezar + Cairo
+   LAYOUT: logo and title, then the reel, then episode notes */
+:root{color-scheme:dark;--bg:#1b1a1b;--ink:#fff;--or:#e8461e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:24px 16px 48px;text-align:center}
+.top{display:flex;align-items:center;justify-content:center;gap:14px}
+.top img{width:84px;height:84px}
+h1{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:44px;line-height:1.05;margin:0}
+.sub{color:#bdb8bd;margin:4px 0 20px}
+video{width:100%;max-width:420px;aspect-ratio:9/16;border-radius:22px;background:#000;border:3px solid var(--or);display:block;margin:0 auto}
+.tag{display:inline-block;background:var(--or);border-radius:999px;padding:6px 18px;font-weight:900;margin:22px 0 10px}
+ol{text-align:right;padding-inline-start:1.4em;margin:0;color:#e9e5e9}
+li{margin:4px 0}
+.note{font-size:14px;color:#9a959a;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="logo.png" alt="لوجو نوتش برجر"><div><h1>نوتش برجر: الحكاية</h1></div></div>
+  <p class="sub">الحلقة 1: الحلم · 22 ثانية · Reels 9:16</p>
+  <video src="ep01.mp4" controls playsinline preload="metadata"></video>
+  <div class="tag">في الحلقة دي</div>
+  <ol>
+    <li>كل حاجة كبيرة... بدأت بحاجة صغيرة</li>
+    <li>نوتش في أوضتها بالليل بترسم حلمها: عربية برجر</li>
+    <li>الشلة بتتريق: "مستحيل تنجحي يا بنتي"</li>
+    <li>بتزعل... وبعدين عينها بتولّع: "لأ... هعملها!"</li>
+    <li>بتمسك المفتاح، والعربية بتنور في الشارع مع طلوع الشمس</li>
+    <li>الحلقة الجاية: أول يوم في الشارع</li>
+  </ol>
+  <p class="note">دوس على زرار التشغيل عشان تتفرج بالصوت.</p>
+</main>
+</body>
+</html>
