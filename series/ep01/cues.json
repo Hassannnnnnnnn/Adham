@@ -1,0 +1,5 @@
+{"duration": 22, "calm_until": 12.45,
+ "sfx": [[0.95,"pop"],[1.55,"sparkle"],[2.85,"whoosh"],[3.3,"pencil",2.6],[5.85,"whoosh"],[6.1,"pencil",2.2],[8.6,"sparkle"],[8.85,"whoosh"],
+         [9.25,"buzz"],[9.27,"pop"],[9.85,"buzz"],[9.87,"pop"],[10.45,"buzz"],[10.47,"pop"],[10.85,"pop"],
+         [11.45,"riser",1.0],[12.45,"boom"],[13.65,"whoosh"],[14.9,"click"],[15.0,"boom",0.9],[15.05,"riser",0.4],
+         [16.4,"click"],[16.75,"click"],[18.8,"whoosh"],[19.05,"pop"],[19.2,"sparkle"],[20.2,"pop"]]}

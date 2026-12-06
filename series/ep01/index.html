@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نوتش برجر: الحلقة 1، الحلم</title>
+<style>
+  @font-face { font-family: Lalezar; src: url(../fonts/lalezar-arabic-400-normal.woff2); }
+  @font-face { font-family: Cairo; font-weight: 400; src: url(../fonts/cairo-arabic-400-normal.woff2); }
+  @font-face { font-family: Cairo; font-weight: 700; src: url(../fonts/cairo-arabic-700-normal.woff2); }
+  @font-face { font-family: Cairo; font-weight: 900; src: url(../fonts/cairo-arabic-900-normal.woff2); }
+  @font-face { font-family: CairoL; font-weight: 900; src: url(../fonts/cairo-latin-900-normal.woff2); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #stage { position: absolute; inset: 0; }
+  svg { position: absolute; inset: 0; }
+  .cap { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
+         font-family: Cairo; font-weight: 900; opacity: 0; text-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  .big { font-family: Lalezar; font-weight: 400; }
+  .pill { display: inline-block; padding: 18px 44px; border-radius: 999px; background: #1b1b2f; }
+</style>
+<script src="../engine/lib.js"></script>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs id="defs">
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d1b4e"/><stop offset=".45" stop-color="#b8487a"/><stop offset=".75" stop-color="#ff8f3d"/><stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+    <radialGradient id="burst" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#ffe082"/><stop offset=".35" stop-color="#ff6b1a"/><stop offset="1" stop-color="#8b0000"/>
+    </radialGradient>
+  </defs>
+  <g id="cam">
+
+  <!-- S0 hook -->
+  <g id="s0"><rect width="1080" height="1920" fill="#0b0b14"/>
+    <g id="s0burger" transform="translate(540,1180)">
+      <g id="s0b"></g>
+    </g>
+  </g>
+
+  <!-- S1 room wide -->
+  <g id="s1">
+    <rect width="1080" height="1920" fill="#1e2140"/>
+    <rect x="110" y="260" width="380" height="440" rx="10" fill="#0f1230" stroke="#3a3f6e" stroke-width="16"/>
+    <path d="M300,260 L300,700 M110,480 L490,480" stroke="#3a3f6e" stroke-width="12"/>
+    <circle cx="400" cy="350" r="50" fill="#fff3c4"/><circle cx="380" cy="338" r="44" fill="#0f1230"/>
+    <g id="stars"></g>
+    <g transform="translate(800,420) rotate(4)">
+      <rect x="-120" y="-150" width="240" height="300" fill="#fff4e0"/>
+      <g transform="translate(0,10) scale(.55)" opacity=".85" id="posterBurger"></g>
+      <text x="0" y="125" text-anchor="middle" font-family="Lalezar" font-size="44" fill="#e63946">قريبًا</text>
+    </g>
+    <circle cx="880" cy="1180" r="380" fill="url(#lampGlow)" id="glow"/>
+    <use href="#hero" id="s1hero" transform="translate(540,1240) scale(.95)"/>
+    <rect x="0" y="1360" width="1080" height="560" fill="#6b4226"/>
+    <rect x="0" y="1350" width="1080" height="34" fill="#8a5a36"/>
+    <path d="M830,1352 L870,1200 L800,1140" fill="none" stroke="#2b2b40" stroke-width="16" stroke-linecap="round"/>
+    <path d="M740,1150 L860,1110 L880,1170 Z" fill="#ffc43d" stroke="#1b1b2f" stroke-width="6"/>
+    <g transform="translate(470,1470) rotate(-6)">
+      <rect x="-210" y="-90" width="420" height="190" fill="#fffdf6" stroke="#ddd" stroke-width="3"/>
+      <g transform="translate(20,60) scale(.22)">
+        <path id="miniSketch" d="M-400,-80 L-400,-420 L290,-420 L290,-80 Z M290,-360 L440,-360 L470,-80 M-330,-350 L170,-350 L170,-200 L-330,-200 Z"
+              fill="none" stroke="#3b3b55" stroke-width="16" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </g>
+    </g>
+    <g id="arm">
+      <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#fff4e0" stroke-width="62" stroke-linecap="round"/>
+      <path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#1b1b2f" stroke-width="74" stroke-linecap="round" opacity=".0"/>
+      <circle cx="560" cy="1425" r="38" fill="#ffd9b8" stroke="#1b1b2f" stroke-width="6"/>
+      <path d="M545,1440 L500,1520" stroke="#ffc43d" stroke-width="16" stroke-linecap="round"/>
+      <path d="M500,1520 L492,1536" stroke="#1b1b2f" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- S2 paper close-up -->
+  <g id="s2">
+    <rect width="1080" height="1920" fill="#6b4226"/>
+    <g transform="translate(540,960) rotate(-3)">
+      <rect x="-470" y="-560" width="940" height="1120" fill="#fffdf6"/>
+      <g stroke="#d7e6f5" stroke-width="3" id="grid"></g>
+      <g id="sketchTruck" transform="translate(-30,240) scale(.92)"></g>
+      <text id="sketchTitle" x="-30" y="-330" text-anchor="middle" font-family="CairoL" font-weight="900" font-size="96" fill="none" stroke="#e63946" stroke-width="4" opacity="0">NOTCH BURGER</text>
+      <path id="star1" d="M330,-430 l18,40 44,4 -33,29 10,43 -39,-23 -39,23 10,-43 -33,-29 44,-4z" fill="none" stroke="#ffb300" stroke-width="6" opacity="0"/>
+    </g>
+    <g id="pencil">
+      <path d="M0,0 L40,-150 L80,-140 L40,10 Z" fill="#ffc43d" stroke="#1b1b2f" stroke-width="6"/>
+      <path d="M0,0 L40,10 L8,40 Z" fill="#f5deb3" stroke="#1b1b2f" stroke-width="5"/>
+      <path d="M40,-150 L80,-140 L86,-170 L46,-180 Z" fill="#ff8a8a" stroke="#1b1b2f" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- S3 phone -->
+  <g id="s3">
+    <rect width="1080" height="1920" fill="#14162b"/>
+    <g id="phone" transform="translate(540,960)">
+      <rect x="-300" y="-560" width="600" height="1120" rx="70" fill="#0b0b14" stroke="#3a3f6e" stroke-width="10"/>
+      <rect x="-268" y="-500" width="536" height="1000" rx="30" fill="#e9edf5"/>
+      <rect x="-268" y="-500" width="536" height="110" fill="#1b1b2f"/>
+      <text x="0" y="-428" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="40" fill="#fff">جروب الشلة</text>
+    </g>
+  </g>
+
+  <!-- S4 close-up sad -> fire -->
+  <g id="s4">
+    <rect id="s4bg" width="1080" height="1920" fill="#1e2140"/>
+    <g id="rays" transform="translate(540,800)"></g>
+    <g id="rain"></g>
+    <use href="#hero" id="s4hero" transform="translate(540,1520) scale(2.3)"/>
+  </g>
+
+  <!-- S5 key -->
+  <g id="s5">
+    <rect width="1080" height="1920" fill="url(#burst)"/>
+    <g id="rays5" transform="translate(540,900)"></g>
+    <g id="key" transform="translate(540,900)">
+      <circle cx="-150" cy="0" r="110" fill="#ffc43d" stroke="#1b1b2f" stroke-width="14"/>
+      <circle cx="-150" cy="0" r="45" fill="#ff6b1a" stroke="#1b1b2f" stroke-width="10"/>
+      <path d="M-45,-28 L260,-28 L260,28 L230,28 L230,85 L190,85 L190,28 L150,28 L150,65 L115,65 L115,28 L-45,28 Z" fill="#ffc43d" stroke="#1b1b2f" stroke-width="14" stroke-linejoin="round"/>
+      <rect x="-210" y="130" width="120" height="56" rx="14" fill="#e63946" stroke="#1b1b2f" stroke-width="8" transform="rotate(12 -150 150)"/>
+    </g>
+    <g id="fist" transform="translate(540,1700)">
+      <path d="M-170,0 L-150,-210 Q-140,-260 -80,-262 L120,-262 Q180,-260 185,-200 L190,-60 Q190,0 140,0 Z" fill="#ffd9b8" stroke="#1b1b2f" stroke-width="12"/>
+      <path d="M-100,-262 L-100,-170 M-20,-262 L-20,-170 M60,-262 L60,-170" stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-170,0 L-200,400 L170,400 L140,0 Z" fill="#fff4e0" stroke="#1b1b2f" stroke-width="12"/>
+    </g>
+    <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  </g>
+
+  <!-- S6 dawn street -->
+  <g id="s6">
+    <rect width="1080" height="1920" fill="url(#dawn)"/>
+    <circle id="sun" cx="540" cy="1100" r="170" fill="#fff3b0"/>
+    <g id="city" fill="#3a2350"></g>
+    <rect x="0" y="1380" width="1080" height="540" fill="#2f2a3a"/>
+    <rect x="0" y="1370" width="1080" height="24" fill="#4a4458"/>
+    <g id="dash" fill="#e8d9a8"></g>
+    <circle id="beam" cx="849" cy="1331" r="70" fill="#fff6b0" opacity="0" style="filter:blur(14px)"/>
+    <g id="truckWrap" transform="translate(470,1470) scale(.82)"><g id="truck"></g></g>
+    <use href="#hero" id="s6hero" transform="translate(150,1580) scale(.42)"/>
+  </g>
+
+  <!-- S7 end card -->
+  <g id="s7">
+    <rect width="1080" height="1920" fill="#ff6b1a"/>
+    <g id="pattern" opacity=".12"></g>
+    <g id="endBurger" transform="translate(540,640)"></g>
+  </g>
+  </g>
+</svg>
+
+<!-- captions -->
+<div class="cap" id="c0a" style="top:560px;font-size:54px;color:#ffc43d">نوتش برجر | الحكاية</div>
+<div class="cap" id="c0b" style="top:660px;font-size:40px;color:#9aa0c8">الحلقة 1: الحلم</div>
+<div class="cap big" id="c0c" style="top:820px;font-size:96px;line-height:1.3">كل حاجة كبيرة...</div>
+<div class="cap big" id="c0d" style="top:1440px;font-size:96px;line-height:1.3;color:#ff6b1a">بدأت بحاجة صغيرة</div>
+<div class="cap" id="c1" style="top:150px;font-size:60px"><span class="pill">أوضة صغيرة... وحلم كبير</span></div>
+<div class="cap" id="c2" style="top:1640px;font-size:64px"><span class="pill">عربية برجر... بتاعتي أنا</span></div>
+<div class="cap" id="b1" style="top:560px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1b2f"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">عربية برجر؟ هههههه</span></div>
+<div class="cap" id="b2" style="top:720px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1b2f"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">مستحيل تنجح يا ابني</span></div>
+<div class="cap" id="b3" style="top:880px;left:250px;right:250px;font-size:42px;text-align:right;color:#1b1b2f"><span style="background:#fff;padding:16px 26px;border-radius:26px;display:inline-block">شوفلك شغلانة عِدلة</span></div>
+<div class="cap" id="b4" style="top:1060px;left:250px;right:250px;font-size:42px;text-align:left;color:#fff"><span style="background:#2e7d5b;padding:16px 26px;border-radius:26px;display:inline-block">طيب...</span></div>
+<div class="cap" id="c4" style="top:240px;font-size:64px;color:#c9cdf0">هما عندهم حق؟</div>
+<div class="cap big" id="c5" style="top:170px;font-size:150px;color:#fff;text-shadow:0 10px 0 #8b0000">لأ... هعملها!</div>
+<div class="cap big" id="c6" style="top:230px;font-size:110px">وهنا...</div>
+<div class="cap big" id="c6b" style="top:380px;font-size:110px;color:#ffc43d">بدأت الحكاية</div>
+<div class="cap big" id="c7a" style="top:940px;font-size:190px;color:#1b1b2f;text-shadow:0 10px 0 #ffc43d">نوتش برجر</div>
+<div class="cap" id="c7b" style="top:1220px;font-size:52px">الحلقة الجاية: <span style="color:#1b1b2f">أول يوم في الشارع</span></div>
+<div class="cap" id="c7c" style="top:1430px;font-size:54px"><span class="pill">تابعنا عشان ماتفوتكش الحكاية</span></div>
+</div>
+
+<script>
+const { C, clamp, prog, easeOut, easeIn, easeInOut, backOut, vis, rand } = NB;
+window.DURATION = 22;
+document.getElementById('defs').insertAdjacentHTML('beforeend', NB.heroDefs());
+const $ = (id) => document.getElementById(id);
+
+// static builds
+$('s0b').innerHTML = NB.burger();
+$('posterBurger').innerHTML = NB.burger();
+$('sketchTruck').innerHTML = NB.truck(true);
+$('truck').innerHTML = NB.truck(false);
+$('endBurger').innerHTML = NB.burger();
+{ let r = rand(7), s = ''; for (let i = 0; i < 26; i++) s += `<circle cx="${130 + r() * 340}" cy="${280 + r() * 190}" r="${2 + r() * 4}" fill="#fff" data-p="${r() * 6}"/>`; $('stars').innerHTML = s; }
+{ let s = ''; for (let y = -520; y < 560; y += 60) s += `<path d="M-470,${y} L470,${y}"/>`; $('grid').innerHTML = s; }
+{ let r = rand(3), s = '', x = -20; while (x < 1100) { const w = 90 + r() * 120, h = 220 + r() * 380; s += `<rect x="${x}" y="${1380 - h}" width="${w}" height="${h}"/>`;
+    for (let wy = 1380 - h + 30; wy < 1340; wy += 60) for (let wx = x + 18; wx < x + w - 30; wx += 42) if (r() > .55) s += `<rect x="${wx}" y="${wy}" width="20" height="28" fill="#ffd27a" opacity=".7"/>`;
+    x += w + 6; } $('city').innerHTML = s; }
+{ let s = ''; for (let x = -40; x < 1100; x += 220) s += `<rect x="${x}" y="1690" width="120" height="16" rx="8"/>`; $('dash').innerHTML = s; }
+{ let r = rand(11), s = ''; for (let i = 0; i < 18; i++) s += `<g transform="translate(${r() * 1080},${r() * 1920}) rotate(${r() * 360}) scale(.35)">${NB.burger()}</g>`; $('pattern').innerHTML = s; }
+const raysSVG = (n, len, col) => { let s = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, w = 0.06; s += `<path d="M0,0 L${Math.cos(a - w) * len},${Math.sin(a - w) * len} L${Math.cos(a + w) * len},${Math.sin(a + w) * len}Z" fill="${col}"/>`; } return s; };
+$('rays').innerHTML = raysSVG(28, 1600, 'rgba(255,240,180,.35)');
+$('rays5').innerHTML = raysSVG(24, 1600, 'rgba(255,255,255,.25)');
+{ let r = rand(5), s = ''; for (let i = 0; i < 60; i++) s += `<path d="M0,0 l-10,60" stroke="#7ea0ff" stroke-width="4" opacity=".5" data-x="${r() * 1100}" data-o="${r() * 1920}"/>`; $('rain').innerHTML = s; }
+const sk = [...document.querySelectorAll('#sketchTruck .sk')];
+sk.forEach((p) => { p.setAttribute('stroke-dasharray', '1 1'); });
+
+const show = (id, o) => { const e = $(id); e.style ? (e.style.opacity = o) : 0; e.setAttribute && e.tagName !== 'DIV' && e.setAttribute('opacity', o); };
+const cap = (id, t, a, b, dy = 40) => { const v = vis(t, a, b, .25), e = $(id); e.style.opacity = v; e.style.transform = `translateY(${(1 - easeOut(clamp((t - a) / .35))) * dy}px)`; };
+
+window.render = (t) => {
+  // scene windows
+  const S = { s0: [0, 3.1], s1: [3.0, 6.1], s2: [6.0, 9.1], s3: [9.0, 11.3], s4: [11.2, 13.9], s5: [13.8, 15.8], s6: [15.6, 19.0], s7: [18.9, 22.5] };
+  for (const k in S) $(k).setAttribute('opacity', vis(t, S[k][0], S[k][1], .15));
+  let camT = '';
+
+  // S0 hook
+  cap('c0a', t, 0.1, 2.9, 0); cap('c0b', t, 0.3, 2.9, 0);
+  cap('c0c', t, 0.5, 2.9); cap('c0d', t, 1.6, 2.9);
+  { const p = backOut(prog(t, 1.0, 1.6)); $('s0burger').setAttribute('transform', `translate(540,1180) scale(${0.1 + p * 0.9}) rotate(${Math.sin(t * 3) * 4})`); }
+
+  // S1 room
+  if (t > 2.9 && t < 6.2) {
+    NB.setHero('happy', t);
+    const k = prog(t, 3, 6.1);
+    $('s1hero').setAttribute('transform', `translate(540,${1240 + Math.sin(t * 2.4) * 6}) scale(.95)`);
+    $('arm').setAttribute('transform', `translate(${Math.sin(t * 11) * 14},${Math.cos(t * 13) * 8})`);
+    $('miniSketch').setAttribute('stroke-dashoffset', 1 - k);
+    $('glow').setAttribute('opacity', .8 + Math.sin(t * 7) * .05);
+    document.querySelectorAll('#stars circle').forEach((c) => c.setAttribute('opacity', .4 + .6 * Math.abs(Math.sin(t * 2 + +c.dataset.p))));
+    camT = `translate(540,960) scale(${1 + k * .08}) translate(-540,-960)`;
+  }
+  cap('c1', t, 3.2, 6.0);
+
+  // S2 paper
+  if (t > 5.9 && t < 9.2) {
+    const k = prog(t, 6.1, 8.3), n = sk.length;
+    let tip = [0, 0];
+    sk.forEach((p, i) => {
+      const lp = clamp(k * n - i);
+      p.setAttribute('stroke-dashoffset', 1 - lp);
+      if (lp > 0 && lp < 1) { const L = p.getTotalLength(), pt = p.getPointAtLength(L * lp), m = p.getCTM(); const sp = new DOMPoint(pt.x, pt.y).matrixTransform(m); tip = [sp.x, sp.y]; }
+    });
+    if (k >= 1) tip = [700 + Math.sin(t * 20) * 30, 640];
+    const tt = prog(t, 8.2, 8.7);
+    $('sketchTitle').setAttribute('opacity', tt); $('sketchTitle').setAttribute('fill', `rgba(230,57,70,${tt})`);
+    $('star1').setAttribute('opacity', prog(t, 8.6, 8.8));
+    if (tip[0]) $('pencil').setAttribute('transform', `translate(${tip[0]},${tip[1]}) rotate(25)`);
+    camT = `translate(540,960) scale(${1.06 - prog(t, 6, 9) * .06}) translate(-540,-960)`;
+  }
+  cap('c2', t, 6.3, 9.0);
+
+  // S3 phone
+  if (t > 8.9 && t < 11.4) {
+    const buzz = [9.25, 9.85, 10.45].some((b) => t > b && t < b + .18);
+    $('phone').setAttribute('transform', `translate(${540 + (buzz ? Math.sin(t * 160) * 14 : 0)},960)`);
+  }
+  [['b1', 9.25], ['b2', 9.85], ['b3', 10.45], ['b4', 10.85]].forEach(([id, a]) => {
+    const e = $(id), v = vis(t, a, 11.25, .12), p = backOut(prog(t, a, a + .3));
+    e.style.opacity = v; e.style.transform = `scale(${.3 + .7 * p})`; e.style.transformOrigin = id === 'b4' ? 'left center' : 'right center';
+  });
+
+  // S4 sad -> fire
+  if (t > 11.1 && t < 14) {
+    const fire = t >= 12.45;
+    NB.setHero(fire ? 'fire' : 'sad', t);
+    $('s4bg').setAttribute('fill', fire ? '#c62828' : '#1e2140');
+    $('rays').setAttribute('opacity', fire ? 1 : 0);
+    $('rays').setAttribute('transform', `translate(540,800) rotate(${t * 40}) scale(${1 + Math.sin(t * 30) * .03})`);
+    $('rain').setAttribute('opacity', fire ? 0 : 1);
+    document.querySelectorAll('#rain path').forEach((p) => p.setAttribute('transform', `translate(${+p.dataset.x},${(+p.dataset.o + t * 1800) % 1980 - 60})`));
+    const zoom = fire ? 2.3 + easeOut(prog(t, 12.45, 12.8)) * .35 : 2.3 + prog(t, 11.2, 12.45) * .15;
+    const sh = fire && t < 13.0 ? Math.sin(t * 90) * 18 : 0;
+    $('s4hero').setAttribute('transform', `translate(${540 + sh},${1520 + (fire ? 40 : 0)}) scale(${zoom})`);
+  }
+  cap('c4', t, 11.35, 12.4, 0);
+  { const e = $('c5'), v = vis(t, 12.5, 13.85, .1), p = backOut(prog(t, 12.5, 12.8)); e.style.opacity = v; e.style.transform = `scale(${.4 + .6 * p}) rotate(-4deg)`; }
+
+  // S5 key
+  if (t > 13.7 && t < 15.9) {
+    const k = easeOut(prog(t, 13.8, 14.4));
+    $('key').setAttribute('transform', `translate(540,${900 - (1 - k) * 600}) rotate(${(1 - k) * -200 + Math.sin(t * 6) * 4}) scale(${.6 + .4 * k})`);
+    const f = easeInOut(prog(t, 14.45, 14.95));
+    $('fist').setAttribute('transform', `translate(540,${1900 - f * 830})`);
+    $('rays5').setAttribute('transform', `translate(540,900) rotate(${-t * 50})`);
+    $('flash').setAttribute('opacity', prog(t, 15.05, 15.4) * (1 - prog(t, 15.5, 15.8)) + (t > 15.4 ? .0 : 0));
+  }
+
+  // S6 dawn street
+  if (t > 15.5 && t < 19.1) {
+    NB.setHero('happy', t);
+    const k = prog(t, 15.6, 19);
+    $('sun').setAttribute('cy', 1180 - easeOut(k) * 380);
+    const on = t > 16.4 && !(t > 16.55 && t < 16.7);
+    $('headlight').setAttribute('fill', on ? '#fffde0' : '#9a9070');
+    $('beam').setAttribute('opacity', on ? 1 : 0);
+    $('truckWrap').setAttribute('transform', `translate(470,${1470 + Math.sin(t * 5) * 3}) scale(.82)`);
+    $('s6hero').setAttribute('transform', `translate(150,${1580 - Math.abs(Math.sin(t * 6)) * 18}) scale(.42)`);
+    camT = `translate(540,1200) scale(${1.12 - easeOut(k) * .12}) translate(-540,-1200)`;
+  }
+  cap('c6', t, 16.0, 18.9); cap('c6b', t, 16.7, 18.9);
+
+  // S7 end card
+  if (t > 18.8) {
+    const p = backOut(prog(t, 19.0, 19.5));
+    $('endBurger').setAttribute('transform', `translate(540,${640 + Math.sin(t * 4) * 16}) scale(${p * 1.5}) rotate(${Math.sin(t * 2.5) * 5})`);
+    $('pattern').setAttribute('transform', `translate(0,${-(t - 18.8) * 40})`);
+  }
+  cap('c7a', t, 19.2, 23); cap('c7b', t, 19.7, 23); cap('c7c', t, 20.2, 23);
+  { const e = $('c7c'); if (t > 20.6) e.style.transform = `scale(${1 + Math.sin(t * 6) * .04})`; }
+
+  $('cam').setAttribute('transform', camT);
+};
+render(0);
+</script>
+</body>
+</html>
