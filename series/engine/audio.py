@@ -133,9 +133,21 @@ def sfx(kind, d=None):
         b = np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 18)
         out = np.zeros(n); out += b; k = int(.18 * SR); out[k:] += b[:n - k] * .7
         return out
+    if kind == 'cricket':
+        d = d or 2.0; tt = np.arange(int(d * SR)) / SR
+        gate = (((tt * 6.5) % 1) < 0.32) * (((tt * 1.1) % 1) < 0.62)
+        return np.sin(2 * np.pi * 4300 * tt) * (0.6 + 0.4 * np.sin(2 * np.pi * 90 * tt)) * gate * 0.35
+    if kind == 'meow':
+        d = d or 0.7; n = int(d * SR); tt = np.arange(n) / SR
+        f = 480 + 380 * np.sin(np.pi * tt / d) ** 1.5
+        ph = np.cumsum(f) / SR * 2 * np.pi
+        return (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)) * env(n, .06, .25) * 0.45
+    if kind == 'thump':
+        n = int(0.22 * SR); tt = np.arange(n) / SR
+        return np.sin(2 * np.pi * 75 * tt) * np.exp(-tt * 22) + rng.standard_normal(n) * np.exp(-tt * 90) * .3
     raise ValueError(kind)
 
-gains = {'siren': .25, 'rewind': .5, 'sting': .9, 'drone': .5, 'heart': .9, 'whoosh': .35, 'boom': .9, 'buzz': .5, 'pop': .35, 'pencil': .5, 'sparkle': .35, 'riser': .35, 'click': .6}
+gains = {'cricket': .6, 'meow': .6, 'thump': .8, 'siren': .25, 'rewind': .5, 'sting': .9, 'drone': .5, 'heart': .9, 'whoosh': .35, 'boom': .9, 'buzz': .5, 'pop': .35, 'pencil': .5, 'sparkle': .35, 'riser': .35, 'click': .6}
 for c in cfg['sfx']:
     t0, kind = c[0], c[1]; d = c[2] if len(c) > 2 else None
     add(sfx(kind, d), t0, gains[kind])

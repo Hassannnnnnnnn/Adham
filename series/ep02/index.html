@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نوتش برجر: الحلقة 2، أول يوم</title>
+<style>
+  @font-face { font-family: Lalezar; src: url(../fonts/lalezar-arabic-400-normal.woff2); }
+  @font-face { font-family: Cairo; font-weight: 400; src: url(../fonts/cairo-arabic-400-normal.woff2); }
+  @font-face { font-family: Cairo; font-weight: 700; src: url(../fonts/cairo-arabic-700-normal.woff2); }
+  @font-face { font-family: Cairo; font-weight: 900; src: url(../fonts/cairo-arabic-900-normal.woff2); }
+  @font-face { font-family: CairoL; font-weight: 900; src: url(../fonts/cairo-latin-900-normal.woff2); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #stage { position: absolute; inset: 0; }
+  svg { position: absolute; inset: 0; }
+  .cap { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
+         font-family: Cairo; font-weight: 900; opacity: 0; text-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  .big { font-family: Lalezar; font-weight: 400; }
+  .out { -webkit-text-stroke: 14px #1b1a1b; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,.25); }
+  .pill { display: inline-block; padding: 18px 44px; border-radius: 999px; background: #1b1a1b; }
+</style>
+<script src="../engine/lib.js"></script>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs id="defs">
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" offset="0" stop-color="#8fd3ff"/><stop id="sk2" offset="1" stop-color="#d9f2ff"/></linearGradient>
+    <radialGradient id="redGlow"><stop offset="0" stop-color="#ff1a1a"/><stop offset="1" stop-color="#ff1a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ff8f3d" stop-opacity=".75"/><stop offset="1" stop-color="#ff8f3d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+  </defs>
+  <g id="cam">
+
+  <!-- street: the whole day happens here -->
+  <g id="st">
+    <rect width="1080" height="1920" fill="url(#sky)"/>
+    <circle id="sun" cx="150" cy="1150" r="130" fill="#fff3b0"/>
+    <g id="city"></g><g id="cityW"></g>
+    <rect x="0" y="1380" width="1080" height="540" fill="#4a4a58" id="road"/>
+    <rect x="0" y="1370" width="1080" height="24" fill="#6a6878"/>
+    <g id="dash" fill="#e8d9a8"></g>
+    <g id="hoodFar" transform="translate(1000,1392) scale(.26)" opacity="0">
+      <path d="M-170,40 Q-190,-330 0,-370 Q190,-330 170,40 L270,800 L-270,800 Z" fill="#030305"/>
+      <ellipse cx="0" cy="-160" rx="100" ry="130" fill="#000"/>
+      <ellipse cx="-42" cy="-175" rx="70" ry="40" fill="url(#redGlow)"/><ellipse cx="42" cy="-175" rx="70" ry="40" fill="url(#redGlow)"/>
+      <path d="M-66,-182 L-20,-172 L-26,-164 L-62,-170 Z M66,-182 L20,-172 L26,-164 L62,-170 Z" fill="#ff3030"/>
+    </g>
+    <path id="shadow" d="" fill="#000" opacity=".3"/>
+    <g id="truckWrap" transform="translate(470,1470) scale(.82)"><g id="truck"></g></g>
+    <g id="cBurger" transform="translate(400,1276) scale(.22)"></g>
+    <use href="#hero" id="sHero" transform="translate(150,1600) scale(.5)"/>
+    <g id="cat">
+      <ellipse cx="0" cy="2" rx="90" ry="10" fill="#000" opacity=".25"/>
+      <path d="M-80,-80 Q-165,-110 -130,-200" fill="none" stroke="#1b1a1b" stroke-width="26" stroke-linecap="round"/>
+      <path d="M-80,-80 Q-165,-110 -130,-200" fill="none" stroke="#f0a24a" stroke-width="16" stroke-linecap="round"/>
+      <g id="legs" stroke="#1b1a1b" stroke-width="24" stroke-linecap="round"><path id="l1" d="M-55,-40 L-55,0"/><path id="l2" d="M-30,-40 L-30,0"/><path id="l3" d="M45,-40 L45,0"/><path id="l4" d="M70,-40 L70,0"/></g>
+      <ellipse cx="0" cy="-70" rx="88" ry="47" fill="#f0a24a" stroke="#1b1a1b" stroke-width="7"/>
+      <path d="M-30,-108 L-20,-84 M0,-114 L8,-88 M30,-108 L36,-86" stroke="#c46b1a" stroke-width="9" stroke-linecap="round"/>
+      <path d="M62,-128 L70,-170 L98,-136 Z M100,-136 L126,-168 L132,-120 Z" fill="#f0a24a" stroke="#1b1a1b" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="98" cy="-98" r="44" fill="#f0a24a" stroke="#1b1a1b" stroke-width="7"/>
+      <ellipse cx="84" cy="-104" rx="9" ry="12" fill="#1b1a1b"/><ellipse cx="116" cy="-104" rx="9" ry="12" fill="#1b1a1b"/>
+      <circle cx="87" cy="-108" r="3.5" fill="#fff"/><circle cx="119" cy="-108" r="3.5" fill="#fff"/>
+      <path d="M96,-90 L104,-90 L100,-83 Z" fill="#ff8a8a"/>
+      <path d="M100,-83 Q92,-72 84,-78 M100,-83 Q108,-72 116,-78" fill="none" stroke="#1b1a1b" stroke-width="4"/>
+      <path d="M136,-96 L190,-106 M136,-88 L190,-84" stroke="#1b1a1b" stroke-width="3"/>
+      <g id="catBurger" transform="translate(112,-82) scale(.16)" opacity="0"></g>
+    </g>
+    <g id="man">
+      <ellipse cx="0" cy="4" rx="95" ry="12" fill="#000" opacity=".3"/>
+      <path d="M-50,-300 L-62,0 L-8,0 L0,-170 L8,0 L62,0 L50,-300 Z" fill="#0f0b16"/>
+      <path d="M-95,-470 Q0,-500 95,-470 L110,-290 L-110,-290 Z" fill="#150f1d"/>
+      <rect x="-100" y="-420" width="200" height="50" rx="25" fill="#1d1627"/>
+      <circle cx="0" cy="-540" r="58" fill="#150f1d"/>
+      <path d="M-60,-505 Q0,-470 60,-505" fill="none" stroke="#3a2e4a" stroke-width="5"/>
+    </g>
+    <rect width="1080" height="1920" fill="url(#vig)" id="vigS" opacity="0"/>
+  </g>
+
+  <!-- Sayed close-up -->
+  <g id="sy">
+    <rect width="1080" height="1920" fill="#2a1b3d"/>
+    <circle cx="540" cy="900" r="700" fill="url(#warm)"/>
+    <g id="raysY" transform="translate(540,900)"></g>
+    <g id="sayed" transform="translate(540,1340) scale(2.5)">
+      <path d="M-300,520 L-260,230 Q-200,170 -90,160 L90,160 Q200,170 260,230 L300,520 Z" fill="#4a5a6a" stroke="#1b1a1b" stroke-width="8"/>
+      <path d="M-92,160 L0,270 L92,160 Z" fill="#f2f2f2" stroke="#1b1a1b" stroke-width="6"/>
+      <rect x="-50" y="90" width="100" height="90" fill="#b27d55"/>
+      <ellipse cx="-152" cy="-5" rx="22" ry="38" fill="#c8956a" stroke="#1b1a1b" stroke-width="7"/>
+      <ellipse cx="152" cy="-5" rx="22" ry="38" fill="#c8956a" stroke="#1b1a1b" stroke-width="7"/>
+      <ellipse cx="0" cy="-5" rx="150" ry="178" fill="#c8956a" stroke="#1b1a1b" stroke-width="8"/>
+      <path d="M-148,-30 Q-176,-130 -100,-158 Q-132,-70 -140,30 Z M148,-30 Q176,-130 100,-158 Q132,-70 140,30 Z" fill="#e9e9e9" stroke="#1b1a1b" stroke-width="6"/>
+      <path d="M-60,-150 Q0,-175 60,-150" fill="none" stroke="#e7b58f" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+      <path d="M-118,-70 L-28,-36 M118,-70 L28,-36" stroke="#3b3b3b" stroke-width="22" stroke-linecap="round"/>
+      <g id="sEyes"><ellipse cx="-68" cy="-12" rx="22" ry="14" fill="#fff" stroke="#1b1a1b" stroke-width="5"/><ellipse cx="68" cy="-12" rx="22" ry="14" fill="#fff" stroke="#1b1a1b" stroke-width="5"/>
+        <circle id="pupL" cx="-62" cy="-10" r="8" fill="#1b1a1b"/><circle id="pupR" cx="62" cy="-10" r="8" fill="#1b1a1b"/>
+        <path d="M-94,-18 L-42,-26 M94,-18 L42,-26" stroke="#1b1a1b" stroke-width="9" stroke-linecap="round"/></g>
+      <path d="M-92,12 Q-68,26 -44,12 M92,12 Q68,26 44,12" fill="none" stroke="#9a6a45" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="0" cy="38" rx="26" ry="32" fill="#b8815a" stroke="#9a6a45" stroke-width="4"/>
+      <path d="M-92,86 Q-46,52 0,78 Q46,52 92,86 Q70,124 0,108 Q-70,124 -92,86 Z" fill="#5a5a5a" stroke="#1b1a1b" stroke-width="6"/>
+      <path d="M-52,140 Q0,108 52,140" fill="none" stroke="#1b1a1b" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Notch shock close-up -->
+  <g id="sh">
+    <rect id="shBg" width="1080" height="1920" fill="#2d1b4e"/>
+    <g id="raysH" transform="translate(540,800)"></g>
+    <use href="#hero" id="shHero" transform="translate(540,1560) scale(2.1)"/>
+  </g>
+
+  <!-- end card -->
+  <g id="s7">
+    <rect width="1080" height="1920" fill="#1b1a1b"/>
+    <g id="pattern" opacity=".10"></g>
+    <g id="endLogo" transform="translate(540,520)"><image href="../assets/logo.png" x="-260" y="-260" width="520" height="520"/></g>
+    <rect x="190" y="1080" width="700" height="26" rx="13" fill="#3a383a"/>
+    <rect id="bar" x="190" y="1080" width="0" height="26" rx="13" fill="#e8461e"/>
+  </g>
+  </g>
+
+  <g id="clock" opacity="0" transform="translate(540,310)">
+    <circle r="112" fill="#fffdf6" stroke="#1b1a1b" stroke-width="10"/>
+    <g id="ticks" stroke="#1b1a1b" stroke-width="6" stroke-linecap="round"></g>
+    <path id="hHand" d="M0,0 L0,-58" stroke="#1b1a1b" stroke-width="12" stroke-linecap="round"/>
+    <path id="mHand" d="M0,0 L0,-86" stroke="#e8461e" stroke-width="8" stroke-linecap="round"/>
+    <circle r="9" fill="#1b1a1b"/>
+  </g>
+</svg>
+
+<div class="cap" id="ci" style="top:670px;font-size:50px;line-height:1.5;white-space:nowrap"><span class="pill" style="background:#e8461e;padding:16px 36px">هحكيلكم الموضوع بدأ معايا إزاي</span></div>
+<div class="cap" id="ep" style="top:80px;font-size:40px;color:#1b1a1b"><span class="pill" style="background:#fff;color:#1b1a1b;padding:8px 30px">الحلقة 2: أول يوم</span></div>
+<div class="cap big out" id="cf1" style="top:200px;font-size:128px;color:#fff;text-shadow:0 10px 0 #1b1a1b">أول يوم في الشارع!</div>
+<div class="cap" id="cf2" style="top:430px;font-size:58px"><span class="pill">والشارع... فاضي خالص</span></div>
+<div class="cap" id="cnt" style="top:470px;font-size:64px;color:#1b1a1b"><span class="pill" style="background:#fff;color:#1b1a1b">الزباين النهاردة: <span style="color:#db0010">0</span></span></div>
+<div class="cap" id="cw1" style="top:620px;font-size:60px;color:#1b1a1b"><span class="pill" style="background:#ffc43d;color:#1b1a1b">ساعة... وتنين... وتلاتة...</span></div>
+<div class="cap" id="cw2" style="top:620px;font-size:60px"><span class="pill">ولسه مفيش حد</span></div>
+<div class="cap big out" id="cc1" style="top:620px;font-size:100px">أول زبون... قطة!</div>
+<div class="cap big out" id="cc2" style="top:620px;font-size:100px;color:#ffc43d">وسرقت البرجر!</div>
+<div class="cap" id="cd1" style="top:620px;font-size:60px"><span class="pill">والشمس بتغيب...</span></div>
+<div class="cap big out" id="cd2" style="top:620px;font-size:100px;color:#ffc43d">خطوات؟!</div>
+<div class="cap big" id="cs1" style="top:190px;font-size:104px;color:#fff;text-shadow:0 10px 0 #1b1a1b">أول زبون حقيقي...</div>
+<div class="cap big" id="cs2" style="top:340px;font-size:104px;color:#ffc43d;text-shadow:0 10px 0 #1b1a1b">ووشه مكشّر!</div>
+<div class="cap big" id="ch" style="top:230px;font-size:100px;line-height:1.3">هيشتري... ولا هيطردني؟</div>
+<div class="cap" id="c7a" style="top:880px;font-size:56px;color:#e8461e">الحلقة 2 من 30</div>
+<div class="cap big" id="c7b" style="top:1170px;font-size:84px;line-height:1.35">تفتكر هيشتري ولا هيطردها؟</div>
+<div class="cap" id="c7d" style="top:1310px;font-size:50px;color:#bdb8bd">اكتبها في الكومنت</div>
+<div class="cap" id="c7c" style="top:1480px;font-size:54px"><span class="pill" style="background:#e8461e">تابعنا عشان تعرف في الحلقة 3</span></div>
+<div class="cap" id="co" style="top:1690px;font-size:46px;line-height:1.5;color:#fff">هحكيلكم الموضوع بدأ معايا<br><span style="color:#e8461e">من الأول خالص إزاي</span></div>
+</div>
+
+<script>
+const { C, clamp, prog, easeOut, easeIn, easeInOut, backOut, vis, rand } = NB;
+window.DURATION = 22;
+document.getElementById('defs').insertAdjacentHTML('beforeend', NB.heroDefs());
+const $ = (id) => document.getElementById(id);
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, k) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const pal = (k, arr) => { for (let i = 0; i < arr.length - 1; i++) { const [k0, c0] = arr[i], [k1, c1] = arr[i + 1]; if (k <= k1) return mix(c0, c1, clamp((k - k0) / (k1 - k0))); } return arr[arr.length - 1][1]; };
+
+// static builds
+$('truck').innerHTML = NB.truck(false);
+$('cBurger').innerHTML = NB.burger(); $('catBurger').innerHTML = NB.burger();
+{ let r = rand(3), s = '', w2 = '', x = -20; while (x < 1100) { const w = 90 + r() * 120, h = 220 + r() * 380; s += `<rect x="${x}" y="${1380 - h}" width="${w}" height="${h}"/>`;
+    for (let wy = 1380 - h + 30; wy < 1340; wy += 60) for (let wx = x + 18; wx < x + w - 30; wx += 42) if (r() > .55) w2 += `<rect x="${wx}" y="${wy}" width="20" height="28" fill="#ffd27a"/>`;
+    x += w + 6; } $('city').innerHTML = s; $('cityW').innerHTML = w2; }
+{ let s = ''; for (let x = -40; x < 1100; x += 220) s += `<rect x="${x}" y="1790" width="120" height="16" rx="8"/>`; $('dash').innerHTML = s; }
+{ let s = ''; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; s += `<path d="M0,-92 L0,-104" transform="rotate(${i * 30})"/>`; } $('ticks').innerHTML = s; }
+{ let r = rand(11), s = ''; for (let i = 0; i < 18; i++) s += `<g transform="translate(${r() * 1080},${r() * 1920}) rotate(${r() * 360}) scale(.35)">${NB.burger()}</g>`; $('pattern').innerHTML = s; }
+const raysSVG = (n, len, col) => { let s = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, w = 0.06; s += `<path d="M0,0 L${Math.cos(a - w) * len},${Math.sin(a - w) * len} L${Math.cos(a + w) * len},${Math.sin(a + w) * len}Z" fill="${col}"/>`; } return s; };
+$('raysY').innerHTML = raysSVG(26, 1600, 'rgba(255,170,80,.14)');
+$('raysH').innerHTML = raysSVG(30, 1600, 'rgba(0,0,0,.35)');
+
+const cap = (id, t, a, b, dy = 40) => { const v = vis(t, a, b, .2), e = $(id); e.style.opacity = v; e.style.transform = `translateY(${(1 - easeOut(clamp((t - a) / .3))) * dy}px)`; };
+const pop = (id, t, a, b, rot = 0) => { const e = $(id), v = vis(t, a, b, .1), p = backOut(prog(t, a, a + .3)); e.style.opacity = v; e.style.transform = `scale(${.4 + .6 * p}) rotate(${rot}deg)`; };
+
+window.render = (t) => {
+  const S = { st: [0, 13.15], sy: [13.0, 16.0], sh: [15.85, 18.4], s7: [18.3, 22.5] };
+  for (const k in S) $(k).setAttribute('opacity', vis(t, S[k][0], S[k][1], .1));
+  let camT = '';
+
+  // ---------- street ----------
+  if (t < 13.3) {
+    const tod = prog(t, 2.0, 13);
+    const k = tod;
+    $('sk1').setAttribute('stop-color', pal(k, [[0, '#8fd3ff'], [.4, '#5fb8ff'], [.72, '#ff8f3d'], [1, '#2d1b4e']]));
+    $('sk2').setAttribute('stop-color', pal(k, [[0, '#d9f2ff'], [.4, '#bfe6ff'], [.72, '#ffd27a'], [1, '#b8487a']]));
+    $('sun').setAttribute('cx', 150 + 780 * k);
+    $('sun').setAttribute('cy', 1250 - Math.sin(Math.PI * Math.min(1, k * 1.08)) * 760);
+    $('sun').setAttribute('fill', pal(k, [[0, '#fff3b0'], [.5, '#fffbe0'], [.78, '#ffb347'], [1, '#ff6a3d']]));
+    $('city').setAttribute('fill', pal(k, [[0, '#7f93bd'], [.5, '#6f86b8'], [.75, '#5a3a66'], [1, '#2a1a40']]));
+    $('cityW').setAttribute('opacity', clamp((k - .72) / .2) * .8);
+    $('road').setAttribute('fill', pal(k, [[0, '#5a5a68'], [.75, '#47424f'], [1, '#2a2634']]));
+    $('truckWrap').setAttribute('transform', `translate(470,${1470 + Math.sin(t * 3) * 1.5}) scale(.82)`);
+    const lights = k > .8;
+    $('headlight').setAttribute('fill', lights ? '#fffde0' : '#9a9070');
+
+    // hero mood
+    let mood = 'happy';
+    if (t > 4.2 && t < 6.6) mood = 'sad';
+    else if (t >= 6.6 && t < 7.9) mood = 'happy';
+    else if (t >= 8.2 && t < 9.9) mood = 'shock';
+    else if (t >= 9.9 && t < 12.2) mood = 'sad';
+    else if (t >= 12.2) mood = 'shock';
+    NB.setHero(mood, t);
+    $('sHero').setAttribute('transform', `translate(150,${1600 - (mood === 'shock' ? Math.abs(Math.sin(t * 14)) * 14 : Math.abs(Math.sin(t * 2.2)) * 5)}) scale(.5)`);
+
+    // tumbleweed paper in the hook
+    // (drawn by reusing the dash group: no extra element needed)
+
+    // cat
+    const cat = $('cat');
+    let cx = 1400, cy = 1660, sx = -1, bob = 0, hasBurger = false;
+    if (t >= 6.4 && t < 8.0) { const u = easeOut(prog(t, 6.4, 7.7)); cx = 1300 - u * 860; bob = Math.abs(Math.sin(t * 11)) * 10 * (1 - prog(t, 7.4, 7.7)); }
+    else if (t >= 8.0 && t < 8.55) { const u = prog(t, 8.0, 8.55); cx = 440; sx = -1; cy = 1660 - 4 * 330 * u * (1 - u); }
+    else if (t >= 8.55 && t < 9.9) { const u = easeIn(prog(t, 8.55, 9.9)); cx = 440 + u * 900; sx = 1; bob = Math.abs(Math.sin(t * 16)) * 14; }
+    else if (t < 6.4 || t >= 9.9) cx = 1400;
+    hasBurger = t >= 8.25;
+    $('catBurger').setAttribute('opacity', hasBurger ? 1 : 0);
+    $('cBurger').setAttribute('opacity', t < 8.25 ? 1 : 0);
+    const sw = (t > 6.4 && t < 7.7) || t > 8.55 ? Math.sin(t * 22) * 22 : 0;
+    ['l1', 'l3'].forEach((id, i) => $(id).setAttribute('d', `M${i ? 45 : -55},-40 L${(i ? 45 : -55) + sw},0`));
+    ['l2', 'l4'].forEach((id, i) => $(id).setAttribute('d', `M${i ? 70 : -30},-40 L${(i ? 70 : -30) - sw},0`));
+    cat.setAttribute('transform', `translate(${cx},${cy - bob}) scale(${sx * 1.2},1.2)`);
+
+    // man approaching + shadow + far figure
+    let mx = 1400;
+    if (t >= 11.0) mx = 1330 - easeOut(prog(t, 11.0, 13.0)) * 470;
+    $('man').setAttribute('transform', `translate(${mx},${1730 + Math.sin(t * 9) * (t < 12.9 ? 5 : 0)}) scale(1.15)`);
+    const L = clamp((1250 - mx) / 400);
+    $('shadow').setAttribute('d', mx < 1250 ? `M${mx},1722 L${mx - 120 - 700 * L},1745 L${mx - 120 - 700 * L},1712 L${mx},1696 Z` : '');
+    const egg = t > 10.35 && t < 11.35 && Math.sin(t * 40) > -.6;
+    $('hoodFar').setAttribute('opacity', egg ? .95 : 0);
+    $('vigS').setAttribute('opacity', clamp((k - .6) / .4) * .8);
+    camT = `translate(540,1300) scale(${1 + prog(t, 11, 13.1) * .1}) translate(-540,-1300)`;
+
+    // clock + counter
+    const h = 9 + tod * 10.2;
+    const ca = clamp(Math.min(prog(t, 2.35, 2.7), 1 - prog(t, 12.4, 12.8)));
+    $('clock').setAttribute('opacity', ca);
+    $('hHand').setAttribute('transform', `rotate(${(h % 12) / 12 * 360})`);
+    $('mHand').setAttribute('transform', `rotate(${(h % 1) * 360})`);
+  } else { $('clock').setAttribute('opacity', 0); }
+
+  cap('ep', t, 0.1, 2.3, 0);
+  pop('cf1', t, 0.2, 2.3, -3); cap('cf2', t, 1.0, 2.3);
+  cap('ci', t, 0.4, 2.3, 0);
+  cap('cnt', t, 2.5, 13.0, 0);
+  cap('cw1', t, 3.0, 5.0); cap('cw2', t, 5.1, 6.6);
+  pop('cc1', t, 6.7, 8.2, -3); pop('cc2', t, 8.45, 10.0, 3);
+  cap('cd1', t, 10.2, 11.6); pop('cd2', t, 11.7, 13.0, -3);
+
+  // Sayed close-up
+  if (t > 12.9 && t < 16.1) {
+    const k = prog(t, 13, 15.9);
+    $('sayed').setAttribute('transform', `translate(540,${1340 - easeOut(prog(t, 13, 13.3)) * 0}) scale(${2.35 + k * .35 + (t < 13.3 ? (1 - prog(t, 13, 13.3)) * -.3 : 0)})`);
+    $('raysY').setAttribute('transform', `translate(540,900) rotate(${t * 18})`);
+    const look = Math.sin(t * 2.2) * 6;
+    $('pupL').setAttribute('cx', -62 + look); $('pupR').setAttribute('cx', 62 + look);
+  }
+  cap('cs1', t, 13.2, 15.9, 0); cap('cs2', t, 13.9, 15.9);
+
+  // Notch shock
+  if (t > 15.8 && t < 18.5) {
+    const shock = t > 16.2;
+    NB.setHero(shock ? 'shock' : 'sad', t);
+    $('shBg').setAttribute('fill', shock ? '#3a0a0a' : '#2d1b4e');
+    $('raysH').setAttribute('opacity', shock ? 1 : 0);
+    $('raysH').setAttribute('transform', `translate(540,800) rotate(${t * 30})`);
+    const z = 2.1 + easeOut(prog(t, 16.2, 16.4)) * .5;
+    $('shHero').setAttribute('transform', `translate(${540 + (shock && t < 16.6 ? Math.sin(t * 90) * 14 : 0)},${1560 + (shock ? 60 : 0)}) scale(${shock ? z : 2.1})`);
+  }
+  cap('ch', t, 16.0, 18.25, 0);
+
+  // end card
+  if (t > 18.2) {
+    const p = backOut(prog(t, 18.4, 18.8));
+    $('endLogo').setAttribute('transform', `translate(540,${520 + Math.sin(t * 4) * 10}) scale(${p}) rotate(${Math.sin(t * 2.5) * 3})`);
+    $('pattern').setAttribute('transform', `translate(0,${-(t - 18.3) * 40})`);
+    $('bar').setAttribute('width', 700 / 30 * 2 * easeOut(prog(t, 18.7, 19.4)));
+  }
+  cap('c7a', t, 18.6, 23); cap('c7b', t, 18.9, 23); cap('c7d', t, 19.2, 23); cap('c7c', t, 19.5, 23); cap('co', t, 19.9, 23);
+  { const e = $('c7c'); if (t > 20.3) e.style.transform = `scale(${1 + Math.sin(t * 6) * .04})`; }
+
+  $('cam').setAttribute('transform', camT);
+};
+render(0);
+</script>
+</body>
+</html>
