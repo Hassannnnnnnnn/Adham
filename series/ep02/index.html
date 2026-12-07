@@ -49,22 +49,6 @@
     <g id="truckWrap" transform="translate(470,1470) scale(.82)"><g id="truck"></g></g>
     <g id="cBurger" transform="translate(400,1276) scale(.22)"></g>
     <use href="#hero" id="sHero" transform="translate(150,1600) scale(.5)"/>
-    <g id="cat">
-      <ellipse cx="0" cy="2" rx="90" ry="10" fill="#000" opacity=".25"/>
-      <path d="M-80,-80 Q-165,-110 -130,-200" fill="none" stroke="#1b1a1b" stroke-width="26" stroke-linecap="round"/>
-      <path d="M-80,-80 Q-165,-110 -130,-200" fill="none" stroke="#f0a24a" stroke-width="16" stroke-linecap="round"/>
-      <g id="legs" stroke="#1b1a1b" stroke-width="24" stroke-linecap="round"><path id="l1" d="M-55,-40 L-55,0"/><path id="l2" d="M-30,-40 L-30,0"/><path id="l3" d="M45,-40 L45,0"/><path id="l4" d="M70,-40 L70,0"/></g>
-      <ellipse cx="0" cy="-70" rx="88" ry="47" fill="#f0a24a" stroke="#1b1a1b" stroke-width="7"/>
-      <path d="M-30,-108 L-20,-84 M0,-114 L8,-88 M30,-108 L36,-86" stroke="#c46b1a" stroke-width="9" stroke-linecap="round"/>
-      <path d="M62,-128 L70,-170 L98,-136 Z M100,-136 L126,-168 L132,-120 Z" fill="#f0a24a" stroke="#1b1a1b" stroke-width="6" stroke-linejoin="round"/>
-      <circle cx="98" cy="-98" r="44" fill="#f0a24a" stroke="#1b1a1b" stroke-width="7"/>
-      <ellipse cx="84" cy="-104" rx="9" ry="12" fill="#1b1a1b"/><ellipse cx="116" cy="-104" rx="9" ry="12" fill="#1b1a1b"/>
-      <circle cx="87" cy="-108" r="3.5" fill="#fff"/><circle cx="119" cy="-108" r="3.5" fill="#fff"/>
-      <path d="M96,-90 L104,-90 L100,-83 Z" fill="#ff8a8a"/>
-      <path d="M100,-83 Q92,-72 84,-78 M100,-83 Q108,-72 116,-78" fill="none" stroke="#1b1a1b" stroke-width="4"/>
-      <path d="M136,-96 L190,-106 M136,-88 L190,-84" stroke="#1b1a1b" stroke-width="3"/>
-      <g id="catBurger" transform="translate(112,-82) scale(.16)" opacity="0"></g>
-    </g>
     <g id="man">
       <ellipse cx="0" cy="4" rx="95" ry="12" fill="#000" opacity=".3"/>
       <path d="M-50,-300 L-62,0 L-8,0 L0,-170 L8,0 L62,0 L50,-300 Z" fill="#0f0b16"/>
@@ -134,8 +118,8 @@
 <div class="cap" id="cnt" style="top:470px;font-size:64px;color:#1b1a1b"><span class="pill" style="background:#fff;color:#1b1a1b">الزباين النهاردة: <span style="color:#db0010">0</span></span></div>
 <div class="cap" id="cw1" style="top:620px;font-size:60px;color:#1b1a1b"><span class="pill" style="background:#ffc43d;color:#1b1a1b">ساعة... وتنين... وتلاتة...</span></div>
 <div class="cap" id="cw2" style="top:620px;font-size:60px"><span class="pill">ولسه مفيش حد</span></div>
-<div class="cap big out" id="cc1" style="top:620px;font-size:100px">أول زبون... قطة!</div>
-<div class="cap big out" id="cc2" style="top:620px;font-size:100px;color:#ffc43d">وسرقت البرجر!</div>
+<div class="cap big out" id="cc1" style="top:620px;font-size:100px">أول زبون... أنا!</div>
+<div class="cap big out" id="cc2" style="top:620px;font-size:100px;color:#ffc43d">ولسه مفيش زبون!</div>
 <div class="cap" id="cd1" style="top:620px;font-size:60px"><span class="pill">والشمس بتغيب...</span></div>
 <div class="cap big out" id="cd2" style="top:620px;font-size:100px;color:#ffc43d">خطوات؟!</div>
 <div class="cap big" id="cs1" style="top:190px;font-size:104px;color:#fff;text-shadow:0 10px 0 #1b1a1b">أول زبون حقيقي...</div>
@@ -159,7 +143,7 @@ const pal = (k, arr) => { for (let i = 0; i < arr.length - 1; i++) { const [k0, 
 
 // static builds
 $('truck').innerHTML = NB.truck(false);
-$('cBurger').innerHTML = NB.burger(); $('catBurger').innerHTML = NB.burger();
+$('cBurger').innerHTML = NB.burger();
 { let r = rand(3), s = '', w2 = '', x = -20; while (x < 1100) { const w = 90 + r() * 120, h = 220 + r() * 380; s += `<rect x="${x}" y="${1380 - h}" width="${w}" height="${h}"/>`;
     for (let wy = 1380 - h + 30; wy < 1340; wy += 60) for (let wx = x + 18; wx < x + w - 30; wx += 42) if (r() > .55) w2 += `<rect x="${wx}" y="${wy}" width="20" height="28" fill="#ffd27a"/>`;
     x += w + 6; } $('city').innerHTML = s; $('cityW').innerHTML = w2; }
@@ -197,9 +181,8 @@ window.render = (t) => {
     // hero mood
     let mood = 'happy';
     if (t > 4.2 && t < 6.6) mood = 'sad';
-    else if (t >= 6.6 && t < 7.9) mood = 'happy';
-    else if (t >= 8.2 && t < 9.9) mood = 'shock';
-    else if (t >= 9.9 && t < 12.2) mood = 'sad';
+    else if (t >= 6.6 && t < 8.9) mood = 'happy';
+    else if (t >= 8.9 && t < 12.2) mood = 'sad';
     else if (t >= 12.2) mood = 'shock';
     NB.setHero(mood, t);
     $('sHero').setAttribute('transform', `translate(150,${1600 - (mood === 'shock' ? Math.abs(Math.sin(t * 14)) * 14 : Math.abs(Math.sin(t * 2.2)) * 5)}) scale(.5)`);
@@ -207,20 +190,19 @@ window.render = (t) => {
     // tumbleweed paper in the hook
     // (drawn by reusing the dash group: no extra element needed)
 
-    // cat
-    const cat = $('cat');
-    let cx = 1400, cy = 1660, sx = -1, bob = 0, hasBurger = false;
-    if (t >= 6.4 && t < 8.0) { const u = easeOut(prog(t, 6.4, 7.7)); cx = 1300 - u * 860; bob = Math.abs(Math.sin(t * 11)) * 10 * (1 - prog(t, 7.4, 7.7)); }
-    else if (t >= 8.0 && t < 8.55) { const u = prog(t, 8.0, 8.55); cx = 440; sx = -1; cy = 1660 - 4 * 330 * u * (1 - u); }
-    else if (t >= 8.55 && t < 9.9) { const u = easeIn(prog(t, 8.55, 9.9)); cx = 440 + u * 900; sx = 1; bob = Math.abs(Math.sin(t * 16)) * 14; }
-    else if (t < 6.4 || t >= 9.9) cx = 1400;
-    hasBurger = t >= 8.25;
-    $('catBurger').setAttribute('opacity', hasBurger ? 1 : 0);
-    $('cBurger').setAttribute('opacity', t < 8.25 ? 1 : 0);
-    const sw = (t > 6.4 && t < 7.7) || t > 8.55 ? Math.sin(t * 22) * 22 : 0;
-    ['l1', 'l3'].forEach((id, i) => $(id).setAttribute('d', `M${i ? 45 : -55},-40 L${(i ? 45 : -55) + sw},0`));
-    ['l2', 'l4'].forEach((id, i) => $(id).setAttribute('d', `M${i ? 70 : -30},-40 L${(i ? 70 : -30) - sw},0`));
-    cat.setAttribute('transform', `translate(${cx},${cy - bob}) scale(${sx * 1.2},1.2)`);
+    // she eats her own burger (nobody else came)
+    {
+      const cb = $('cBurger');
+      if (t < 6.6) cb.setAttribute('transform', 'translate(400,1276) scale(.22)');
+      else {
+        const u = easeInOut(prog(t, 6.6, 7.5));
+        const bites = t < 7.7 ? 1 : t < 8.1 ? .8 : t < 8.5 ? .55 : t < 8.9 ? .3 : 0;
+        const sc = (.22 - .05 * u) * (bites || .001);
+        const x = 400 - 185 * u, y = 1276 + 254 * u - (t > 7.5 ? Math.abs(Math.sin(t * 9)) * 6 : 0);
+        cb.setAttribute('transform', `translate(${x},${y}) scale(${sc})`);
+      }
+      cb.setAttribute('opacity', t < 8.95 ? 1 : 0);
+    }
 
     // man approaching + shadow + far figure
     let mx = 1400;

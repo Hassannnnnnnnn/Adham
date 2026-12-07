@@ -1,6 +1,1 @@
-{"duration": 22, "music_start": 2.4, "calm_until": 99, "music_end": 11.0,
- "sfx": [[0.15,"cricket",2.2],[0.2,"pop"],[1.0,"pop"],[2.3,"whoosh"],[2.5,"pop"],[3.0,"pop"],[5.1,"pop"],
-         [6.7,"meow",0.7],[6.75,"pop"],[7.4,"meow",0.5],[8.2,"whoosh",0.3],[8.3,"pop"],[8.45,"pop"],[8.6,"whoosh"],
-         [10.2,"drone",3.0],[10.35,"heart"],[11.0,"thump"],[11.6,"thump"],[12.2,"thump"],[12.8,"thump"],[12.4,"riser",0.7],
-         [13.05,"sting"],[13.2,"pop"],[13.9,"pop"],[15.8,"whoosh",0.3],[16.2,"boom",0.8],[16.2,"heart"],[16.7,"heart"],
-         [18.25,"whoosh"],[18.5,"pop"],[18.6,"sparkle"],[19.5,"pop"],[20.0,"heart"]]}
+{"duration": 22, "music_start": 2.4, "calm_until": 99, "music_end": 11.0, "sfx": [[0.15, "cricket", 2.2], [0.2, "pop"], [1.0, "pop"], [2.3, "whoosh"], [2.5, "pop"], [3.0, "pop"], [5.1, "pop"], [6.75, "pop"], [8.3, "pop"], [8.45, "pop"], [10.2, "drone", 3.0], [10.35, "heart"], [11.0, "thump"], [11.6, "thump"], [12.2, "thump"], [12.8, "thump"], [12.4, "riser", 0.7], [13.05, "sting"], [13.2, "pop"], [13.9, "pop"], [15.8, "whoosh", 0.3], [16.2, "boom", 0.8], [16.2, "heart"], [16.7, "heart"], [18.25, "whoosh"], [18.5, "pop"], [18.6, "sparkle"], [19.5, "pop"], [20.0, "heart"], [7.7, "pop"], [8.1, "pop"], [8.5, "pop"], [8.9, "click"]]}
