@@ -209,6 +209,7 @@
 <!-- captions -->
 <div class="cap big" id="cf1" style="top:180px;font-size:150px;color:#fff;text-shadow:0 10px 0 #c40000">اتشالت العربية!!</div>
 <div class="cap" id="cf2" style="top:440px;font-size:58px"><span class="pill" style="background:#c40000">إزاي وصلت لهنا؟</span></div>
+<div class="cap" id="ci" style="top:670px;font-size:50px;line-height:1.5;white-space:nowrap"><span class="pill" style="background:#e8461e;padding:16px 36px">هحكيلكم الموضوع بدأ معايا إزاي</span></div>
 <div class="cap big" id="cr" style="top:1140px;font-size:100px">نرجع للأول...</div>
 <div class="cap" id="c1" style="top:150px;font-size:60px"><span class="pill">أوضة صغيرة... وحلم كبير</span></div>
 <div class="cap" id="c2" style="top:1640px;font-size:64px"><span class="pill">عربية برجر... بتاعتي أنا</span></div>
@@ -231,6 +232,7 @@
 <div class="cap" id="c7a" style="top:880px;font-size:56px;color:#e8461e">الحلقة 1 من 30</div>
 <div class="cap big" id="c7b" style="top:1170px;font-size:84px;line-height:1.35">تفتكر مين اللي بعت الرسالة؟</div>
 <div class="cap" id="c7d" style="top:1310px;font-size:50px;color:#bdb8bd">اكتبها في الكومنت</div>
+<div class="cap" id="co" style="top:1690px;font-size:46px;line-height:1.5;color:#fff">هحكيلكم الموضوع بدأ معايا<br><span style="color:#e8461e">من الأول خالص إزاي</span></div>
 <div class="cap" id="c7c" style="top:1480px;font-size:54px"><span class="pill" style="background:#e8461e">تابعنا عشان تعرف في الحلقة 2</span></div>
 </div>
 
@@ -289,6 +291,7 @@ window.render = (t) => {
     camT = `translate(540,1100) scale(${1.15 - f * .04}) translate(-540,-1100) translate(${rewinding ? Math.sin(t * 80) * 10 : Math.sin(t * 50) * 4},0)`;
   }
   pop('cf1', t, 0.1, 2.15, -3); cap('cf2', t, 0.9, 2.15);
+  cap('ci', t, 0.1, 2.15, 0);
   cap('cr', t, 2.25, 2.95, 0);
 
   // S1 room
@@ -403,7 +406,7 @@ window.render = (t) => {
     $('pattern').setAttribute('transform', `translate(0,${-(t - 19.6) * 40})`);
     $('bar').setAttribute('width', 700 / 30 * easeOut(prog(t, 20.0, 20.5)));
   }
-  cap('c7a', t, 19.85, 23); cap('c7b', t, 20.1, 23); cap('c7d', t, 20.35, 23); cap('c7c', t, 20.6, 23);
+  cap('c7a', t, 19.85, 23); cap('c7b', t, 20.1, 23); cap('c7d', t, 20.35, 23); cap('c7c', t, 20.6, 23); cap('co', t, 21.0, 23);
   { const e = $('c7c'); if (t > 21) e.style.transform = `scale(${1 + Math.sin(t * 6) * .04})`; }
 
   $('cam').setAttribute('transform', camT);
