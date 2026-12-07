@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>نوتش برجر: الحلقة 5، الاسم</title>
+<style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(../fonts/cairo-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0}svg{position:absolute;inset:0}
+.cap{position:absolute;left:60px;right:60px;text-align:center;color:#fff;font-family:Cairo,CairoL;font-weight:900;opacity:0;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.big{font-family:Lalezar,CairoL}
+.pill{display:inline-block;padding:18px 40px;border-radius:999px;background:#1b1a1b}
+#card{position:absolute;left:150px;top:300px;width:780px;height:1180px;background:#fff;padding:22px 22px 110px;box-sizing:border-box;opacity:0;box-shadow:0 40px 80px rgba(0,0,0,.7)}
+#card .ph{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+#card img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 38%}
+#mask{position:absolute;left:300px;top:395px;width:155px;height:150px;border-radius:50%;backdrop-filter:blur(30px);background:rgba(20,15,10,.6)}
+#cardlbl{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:Cairo,CairoL;font-weight:900;font-size:42px;color:#1b1a1b}
+#plank{position:absolute;left:150px;right:150px;top:1520px;height:260px;border-radius:20px;background:linear-gradient(#8b5a2b,#6b4220);box-shadow:0 24px 50px rgba(0,0,0,.7),inset 0 0 0 6px #4e2f14;opacity:0}
+.gr{position:absolute;left:0;right:0;height:5px;background:rgba(0,0,0,.15)}
+.mk{position:absolute;top:40px;width:15px;height:0;background:#1a0f06;border-radius:6px;transform:rotate(-8deg);transform-origin:50% 0;box-shadow:3px 0 0 #c4914f}
+</style>
+<script src="../engine/lib.js"></script></head><body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+<defs id="defs">
+ <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b4e"/><stop offset=".5" stop-color="#b8487a"/><stop offset="1" stop-color="#ff8f3d"/></linearGradient>
+ <radialGradient id="burst" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#ffe082"/><stop offset=".35" stop-color="#e8461e"/><stop offset="1" stop-color="#8b0000"/></radialGradient>
+ <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<g id="sA">
+ <rect width="1080" height="1920" fill="#1e2140"/><g id="stars"></g>
+ <circle cx="880" cy="1180" r="380" fill="url(#lampGlow)"/>
+ <use href="#hero" id="heroA" transform="translate(540,1300) scale(1.5)"/>
+</g>
+<g id="sB">
+ <rect width="1080" height="1920" fill="#6b4226"/>
+ <rect x="0" y="0" width="1080" height="1920" fill="url(#vig)"/>
+</g>
+<g id="sC">
+ <rect width="1080" height="1920" fill="#101018"/>
+ <g id="dict" transform="translate(540,800)">
+  <rect x="-440" y="-380" width="880" height="760" rx="30" fill="#fff4e8" stroke="#e8461e" stroke-width="12"/>
+  <text x="0" y="-220" text-anchor="middle" font-family="CairoL" font-weight="900" font-size="150" fill="#1b1a1b">NOTCH</text>
+  <path d="M-330,-170 L330,-170" stroke="#1b1a1b" stroke-width="8"/>
+  <text x="0" y="-60" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="84" fill="#e8461e">علامة بتتحفر</text>
+  <text x="0" y="50" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="84" fill="#e8461e">على الخشب</text>
+  <g id="topn" opacity="0"><text x="0" y="230" text-anchor="middle" font-family="CairoL" font-weight="900" font-size="100" fill="#1b1a1b">top-notch</text>
+  <text x="0" y="330" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="70" fill="#e8461e">= الأحسن</text></g>
+ </g>
+</g>
+<g id="sD">
+ <rect width="1080" height="1920" fill="url(#burst)"/><g id="rays" transform="translate(540,800)"></g>
+ <use href="#hero" id="heroD" transform="translate(540,1400) scale(2)"/>
+</g>
+<g id="sE">
+ <rect width="1080" height="1920" fill="#1b1a1b"/>
+ <g id="endLogo" transform="translate(540,520)"><image href="../assets/logo.png" x="-260" y="-260" width="520" height="520"/></g>
+</g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
+<div id="plank"></div>
+<div class="cap big" id="q1" style="top:200px;font-size:110px;-webkit-text-stroke:12px #1b1a1b;paint-order:stroke fill">كلمة واحدة...</div>
+<div class="cap" id="q1b" style="top:380px;font-size:60px"><span class="pill">بتحكي قصتي كلها</span></div>
+<div class="cap big" id="q2" style="top:260px;font-size:120px;-webkit-text-stroke:12px #1b1a1b;paint-order:stroke fill">نوتش</div>
+<div class="cap" id="q2b" style="top:1650px;font-size:60px"><span class="pill">تعرفوا يعني إيه؟</span></div>
+<div class="cap" id="c3" style="top:240px;font-size:64px"><span class="pill">كل يوم بيعدّي... علامة</span></div>
+<div class="cap big" id="c4" style="top:130px;font-size:120px;color:#fff;text-shadow:0 10px 0 #8b0000">لحد ما أبقى</div>
+<div class="cap big" id="c4b" style="top:300px;font-size:140px;color:#ffc43d;text-shadow:0 10px 0 #8b0000">top-notch</div>
+<div class="cap" id="c5a" style="top:900px;font-size:56px;color:#e8461e">الحلقة 5 من 30</div>
+<div class="cap big" id="c5b" style="top:1030px;font-size:84px;line-height:1.3">إنتوا بتعلّموا على إيه<br>في حياتكم؟</div>
+<div class="cap" id="c5c" style="top:1320px;font-size:50px;color:#bdb8bd">اكتبوا في الكومنت</div>
+<div class="cap" id="co" style="top:1580px;font-size:46px;line-height:1.6">هحكيلكم الموضوع بدأ معايا<br><span style="color:#e8461e">من الأول خالص إزاي</span></div>
+</div>
+<script>
+const {C,clamp,prog,easeOut,easeIn,easeInOut,backOut,vis,rand}=NB;
+window.DURATION=24;
+document.getElementById('defs').insertAdjacentHTML('beforeend',NB.heroDefs());
+const $=id=>document.getElementById(id);
+{let r=rand(7),s='';for(let i=0;i<30;i++)s+=`<circle cx="${r()*1080}" cy="${r()*900}" r="${2+r()*4}" fill="#fff" data-p="${r()*6}"/>`;$('stars').innerHTML=s}
+{let s='';for(let i=0;i<30;i++){const a=i/30*Math.PI*2,w=.06;s+=`<path d="M0,0 L${Math.cos(a-w)*1600},${Math.sin(a-w)*1600} L${Math.cos(a+w)*1600},${Math.sin(a+w)*1600}Z" fill="rgba(255,255,255,.25)"/>`}$('rays').innerHTML=s}
+{const P=$('plank');P.style.cssText='position:absolute;left:90px;right:90px;top:620px;height:640px;border-radius:24px;background:linear-gradient(#8b5a2b,#6b4220);box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 0 0 8px #4e2f14;opacity:0';
+ for(let i=0;i<20;i++){const g=document.createElement('div');g.className='gr';g.style.top=(14+i*30)+'px';P.appendChild(g)}
+ for(let i=0;i<7;i++){const m=document.createElement('div');m.className='mk';m.id='mk'+i;m.style.left=(110+i*120)+'px';m.style.top='150px';m.style.width='20px';P.appendChild(m)}}
+const cap=(id,t,a,b,dy=40)=>{const e=$(id);e.style.opacity=vis(t,a,b,.2);e.style.transform=`translateY(${(1-easeOut(clamp((t-a)/.3)))*dy}px)`};
+const pop=(id,t,a,b,rot=0)=>{const e=$(id),p=backOut(prog(t,a,a+.3));e.style.opacity=vis(t,a,b,.1);e.style.transform=`scale(${.4+.6*p}) rotate(${rot}deg)`};
+window.render=t=>{
+ const S={sA:[0,5.6],sB:[5.4,11.6],sC:[11.4,17.1],sD:[16.9,20.2],sE:[20,25]};
+ for(const k in S)$(k).setAttribute('opacity',vis(t,S[k][0],S[k][1],.12));
+ if(t<5.7){NB.setHero('happy',t);$('heroA').setAttribute('transform',`translate(540,${1300+Math.sin(t*2.4)*8}) scale(1.5)`);
+  document.querySelectorAll('#stars circle').forEach(c=>c.setAttribute('opacity',.4+.6*Math.abs(Math.sin(t*2+ +c.dataset.p))))}
+ pop('q1',t,.2,2.8,-3);cap('q1b',t,1.0,2.8);pop('q2',t,3.0,5.6,-3);cap('q2b',t,3.8,5.6);
+ // plank with 7 marks
+ const P=$('plank');P.style.opacity=t>5.5&&t<11.7?Math.min(1,prog(t,5.5,5.9))*(1-prog(t,11.3,11.7)):0;
+ for(let i=0;i<7;i++)$('mk'+i).style.height=(260*easeOut(prog(t,6.2+i*.65,6.7+i*.65)))+'px';
+ cap('c3',t,5.9,11.4);
+ // dictionary
+ if(t>11.3&&t<17.2){const p=backOut(prog(t,11.5,11.9));$('dict').setAttribute('transform',`translate(540,800) scale(${p}) rotate(${(1-p)*-6})`);$('topn').setAttribute('opacity',prog(t,14,14.5))}
+ // fire
+ if(t>16.8&&t<20.3){NB.setHero('fire',t);$('rays').setAttribute('transform',`translate(540,800) rotate(${t*40})`);
+  $('heroD').setAttribute('transform',`translate(${540+(t<17.3?Math.sin(t*90)*14:0)},1400) scale(${2+.1*Math.sin(t*5)})`)}
+ pop('c4',t,17.0,20,-3);pop('c4b',t,17.8,20,3);
+ if(t>19.9){const p=backOut(prog(t,20.2,20.7));$('endLogo').setAttribute('transform',`translate(540,${520+Math.sin(t*4)*10}) scale(${p}) rotate(${Math.sin(t*2.5)*3})`)}
+ cap('c5a',t,20.4,25);cap('c5b',t,20.7,25);cap('c5c',t,21.3,25);cap('co',t,22,25);
+};
+render(0);
+</script></body></html>
