@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>نوتش برجر: الحلقة 1</title>
+<style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(../fonts/cairo-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0}svg{position:absolute;inset:0}
+.cap{position:absolute;left:60px;right:60px;text-align:center;color:#fff;font-family:Cairo,CairoL;font-weight:900;opacity:0;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.big{font-family:Lalezar,CairoL}
+.pill{display:inline-block;padding:18px 40px;border-radius:999px;background:#1b1a1b}
+#card{position:absolute;left:150px;top:300px;width:780px;height:1180px;background:#fff;padding:22px 22px 110px;box-sizing:border-box;opacity:0;box-shadow:0 40px 80px rgba(0,0,0,.7)}
+#card .ph{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+#card img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 38%}
+#mask{position:absolute;left:300px;top:395px;width:155px;height:150px;border-radius:50%;backdrop-filter:blur(30px);background:rgba(20,15,10,.6)}
+#cardlbl{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:Cairo,CairoL;font-weight:900;font-size:42px;color:#1b1a1b}
+#plank{position:absolute;left:150px;right:150px;top:1520px;height:260px;border-radius:20px;background:linear-gradient(#8b5a2b,#6b4220);box-shadow:0 24px 50px rgba(0,0,0,.7),inset 0 0 0 6px #4e2f14;opacity:0}
+.gr{position:absolute;left:0;right:0;height:5px;background:rgba(0,0,0,.15)}
+.mk{position:absolute;top:40px;width:15px;height:0;background:#1a0f06;border-radius:6px;transform:rotate(-8deg);transform-origin:50% 0;box-shadow:3px 0 0 #c4914f}
+</style>
+<script src="../engine/lib.js"></script></head><body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+<defs id="defs">
+ <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b4e"/><stop offset=".5" stop-color="#b8487a"/><stop offset="1" stop-color="#ff8f3d"/></linearGradient>
+ <radialGradient id="burst" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#ffe082"/><stop offset=".35" stop-color="#e8461e"/><stop offset="1" stop-color="#8b0000"/></radialGradient>
+ <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+</defs>
+<g id="sA">
+ <rect width="1080" height="1920" fill="#1e2140"/>
+ <rect x="110" y="260" width="380" height="440" rx="10" fill="#0f1230" stroke="#3a3f6e" stroke-width="16"/>
+ <path d="M300,260 L300,700 M110,480 L490,480" stroke="#3a3f6e" stroke-width="12"/>
+ <circle cx="400" cy="350" r="50" fill="#fff3c4"/><circle cx="380" cy="338" r="44" fill="#0f1230"/>
+ <g id="stars"></g>
+ <g transform="translate(800,520) rotate(4)"><rect x="-120" y="-150" width="240" height="300" fill="#fff4e0"/><image href="../assets/logo.png" x="-105" y="-140" width="210" height="210"/><text x="0" y="125" text-anchor="middle" font-family="Lalezar" font-size="44" fill="#e63946">قريبًا</text></g>
+ <circle cx="880" cy="1180" r="380" fill="url(#lampGlow)"/>
+ <use href="#hero" id="heroA" transform="translate(540,1240) scale(.95)"/>
+ <rect x="0" y="1360" width="1080" height="560" fill="#6b4226"/><rect x="0" y="1350" width="1080" height="34" fill="#8a5a36"/>
+ <path d="M830,1352 L870,1200 L800,1140" fill="none" stroke="#2b2b40" stroke-width="16" stroke-linecap="round"/>
+ <path d="M740,1150 L860,1110 L880,1170 Z" fill="#ffc43d" stroke="#1b1a1b" stroke-width="6"/>
+ <g transform="translate(470,1470) rotate(-6)"><rect x="-210" y="-90" width="420" height="190" fill="#fffdf6" stroke="#ddd" stroke-width="3"/>
+  <path id="sketch" d="M-180,60 L-180,-40 L100,-40 L100,60 Z M100,0 L170,0 L180,60 M-150,-40 L-150,-70 L50,-70 L50,-40" fill="none" stroke="#3b3b55" stroke-width="7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
+ <g id="arm"><path d="M680,1150 Q640,1300 560,1420" fill="none" stroke="#2c2a2c" stroke-width="62" stroke-linecap="round"/><circle cx="560" cy="1425" r="38" fill="#e9c197" stroke="#1b1a1b" stroke-width="6"/><path d="M545,1440 L500,1520" stroke="#ffc43d" stroke-width="16" stroke-linecap="round"/></g>
+</g>
+<g id="sB">
+ <rect width="1080" height="1920" fill="url(#dawn)"/>
+ <circle id="sun" cx="540" cy="1100" r="200" fill="#fff3b0" opacity=".8"/>
+ <rect id="glowB" width="1080" height="1920" fill="url(#burst)" opacity="0"/>
+</g>
+<g id="sC">
+ <rect id="bgC" width="1080" height="1920" fill="#1e2140"/><g id="rain"></g>
+ <use href="#hero" id="heroC" transform="translate(540,1520) scale(2.3)"/>
+</g>
+<g id="sD">
+ <rect width="1080" height="1920" fill="url(#burst)"/><g id="rays" transform="translate(540,800)"></g>
+ <use href="#hero" id="heroD" transform="translate(540,1400) scale(2)"/>
+</g>
+<g id="sE">
+ <rect width="1080" height="1920" fill="#1b1a1b"/>
+ <g id="endLogo" transform="translate(540,520)"><image href="../assets/logo.png" x="-260" y="-260" width="520" height="520"/></g>
+</g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
+<div id="card"><div class="ph"><img src="../assets/cart-real.jpg"><div id="mask"></div></div><div id="cardlbl">2023</div></div>
+<div id="plank"></div>
+<div class="cap" id="ci" style="top:560px;font-size:50px;white-space:nowrap"><span class="pill" style="background:#e8461e">هاحكيلكوا الموضوع بدأ معايا إزاي</span></div>
+<div class="cap big" id="y23" style="top:230px;font-size:150px;color:#ffc43d;text-shadow:0 12px 0 #8b0000">من الأول</div>
+<div class="cap" id="c1" style="top:150px;font-size:64px"><span class="pill">الحلقة 1</span></div>
+<div class="cap big" id="c2" style="top:130px;font-size:120px;-webkit-text-stroke:12px #1b1a1b;paint-order:stroke fill">بدأت بترك</div>
+<div class="cap" id="c2b" style="top:1560px;font-size:56px"><span class="pill">ومكنتش عارفة هعمل إيه... وقفت في الشارع لوحدي</span></div>
+<div class="cap big" id="c3" style="top:200px;font-size:150px;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill">الناس: اقفل</div>
+<div class="cap big" id="c3b" style="top:420px;font-size:120px;color:#c9cdf0;-webkit-text-stroke:12px #000;paint-order:stroke fill">خلاص.</div>
+<div class="cap big" id="c4" style="top:150px;font-size:120px;color:#fff;text-shadow:0 10px 0 #8b0000">قررت</div>
+<div class="cap" id="c4b" style="top:1290px;font-size:62px;color:#fff;-webkit-text-stroke:10px #1b1a1b;paint-order:stroke fill;line-height:1.3">لوحدي في الترك<br>بعمل كل حاجة</div>
+<div class="cap" id="c4c" style="top:340px;font-size:58px;color:#ffc43d;-webkit-text-stroke:10px #1b1a1b;paint-order:stroke fill;line-height:1.3">البوليس • الشارع • كل حاجة</div>
+<div class="cap big" id="c4d" style="top:340px;font-size:92px;color:#fff;-webkit-text-stroke:10px #1b1a1b;paint-order:stroke fill;line-height:1.25">أغيّر الكواليتي<br>بتاع البرجر في مصر</div>
+<div class="cap" id="c5a" style="top:900px;font-size:56px;color:#e8461e">الحلقة 1 من 30</div>
+<div class="cap big" id="c5b" style="top:1030px;font-size:90px;line-height:1.3">كنتوا هتسمعوا كلامهم<br>ولا تكمّلوا؟</div>
+<div class="cap" id="c5c" style="top:1290px;font-size:50px;color:#bdb8bd">قولولي في الكومنت</div>
+<div class="cap" id="co" style="top:1560px;font-size:44px;line-height:1.6">هاحكيلكوا الموضوع بدأ معايا<br><span style="color:#e8461e">من الأول خالص إزاي</span></div>
+</div>
+<script>
+const {C,clamp,prog,easeOut,easeIn,easeInOut,backOut,vis,rand}=NB;
+window.DURATION=45;
+document.getElementById('defs').insertAdjacentHTML('beforeend',NB.heroDefs());
+const $=id=>document.getElementById(id);
+{let r=rand(7),s='';for(let i=0;i<26;i++)s+=`<circle cx="${130+r()*340}" cy="${280+r()*190}" r="${2+r()*4}" fill="#fff" data-p="${r()*6}"/>`;$('stars').innerHTML=s}
+{let s='';for(let i=0;i<30;i++){const a=i/30*Math.PI*2,w=.06;s+=`<path d="M0,0 L${Math.cos(a-w)*1600},${Math.sin(a-w)*1600} L${Math.cos(a+w)*1600},${Math.sin(a+w)*1600}Z" fill="rgba(255,255,255,.25)"/>`}$('rays').innerHTML=s}
+{let r=rand(5),s='';for(let i=0;i<60;i++)s+=`<path d="M0,0 l-10,60" stroke="#7ea0ff" stroke-width="4" opacity=".5" data-x="${r()*1100}" data-o="${r()*1920}"/>`;$('rain').innerHTML=s}
+{const P=$('plank');for(let i=0;i<10;i++){const g=document.createElement('div');g.className='gr';g.style.top=(14+i*24)+'px';P.appendChild(g)}
+ const m=document.createElement('div');m.className='mk';m.id='mk';m.style.left='110px';P.appendChild(m)}
+const cap=(id,t,a,b,dy=40)=>{const e=$(id);e.style.opacity=vis(t,a,b,.2);e.style.transform=`translateY(${(1-easeOut(clamp((t-a)/.3)))*dy}px)`};
+const pop=(id,t,a,b,rot=0)=>{const e=$(id),p=backOut(prog(t,a,a+.3));e.style.opacity=vis(t,a,b,.1);e.style.transform=`scale(${.4+.6*p}) rotate(${rot}deg)`};
+window.render=t=>{
+ const S={sA:[0,3.8],sB:[3.6,9.4],sC:[9.2,14.6],sD:[14.4,33.9],sE:[33.6,46]};
+ for(const k in S)$(k).setAttribute('opacity',vis(t,S[k][0],S[k][1],.12));
+ if(t<3.9){NB.setHero('happy',t);
+  $('heroA').setAttribute('transform',`translate(540,${1240+Math.sin(t*2.4)*6}) scale(.95)`);
+  $('arm').setAttribute('transform',`translate(${Math.sin(t*11)*14},${Math.cos(t*13)*8})`);
+  $('sketch').setAttribute('stroke-dashoffset',1-prog(t,.5,3.5));
+  document.querySelectorAll('#stars circle').forEach(c=>c.setAttribute('opacity',.4+.6*Math.abs(Math.sin(t*2+ +c.dataset.p))))}
+ cap('ci',t,.2,3.4,0);pop('y23',t,.4,3.4,-3);cap('c1',t,1.8,3.5);
+ const card=$('card');
+ if(t>3.7&&t<9.5){const p=backOut(prog(t,3.7,4.1));card.style.opacity=Math.min(1,prog(t,3.7,3.85))*(1-prog(t,9.0,9.3));
+  card.style.transform=`translateY(${(1-p)*900}px) rotate(${-3+Math.sin(t*1.5)*.6}deg) scale(${.96+.04*p})`;
+  card.querySelector('img').style.transform=`scale(${1+.14*prog(t,4.1,9.2)})`;$('mask').style.transform=`scale(${1+.14*prog(t,4.1,9.2)})`;
+  $('sun').setAttribute('cy',1150-easeOut(prog(t,3.6,9.2))*200)}else card.style.opacity=0;
+ pop('c2',t,3.9,6.5,-3);cap('c2b',t,6.0,9.1);
+ if(t>9.1&&t<14.7){NB.setHero('sad',t);
+  document.querySelectorAll('#rain path').forEach(p=>p.setAttribute('transform',`translate(${+p.dataset.x},${(+p.dataset.o+t*1800)%1980-60})`));
+  $('heroC').setAttribute('transform',`translate(540,1520) scale(${2.3+prog(t,9.2,14.5)*.15})`)}
+ pop('c3',t,9.3,14.3,-3);pop('c3b',t,12.0,14.4,2);
+ if(t>14.3&&t<34){NB.setHero('fire',t);
+  $('rays').setAttribute('transform',`translate(540,800) rotate(${t*40})`);
+  $('heroD').setAttribute('transform',`translate(${540+(t<14.8?Math.sin(t*90)*14:0)},1400) scale(${2+.1*Math.sin(t*5)})`)}
+ pop('c4',t,14.6,17.6,-4);cap('c4b',t,18.0,26.8);cap('c4c',t,21.5,26.8);pop('c4d',t,27.1,30.5,-2);
+ const P=$('plank');P.style.opacity=t>30.5&&t<33.9?Math.min(1,prog(t,30.5,30.8))*(1-prog(t,33.5,33.9)):0;
+ $('mk').style.height=(150*easeOut(prog(t,31.3,32.0)))+'px';
+ if(t>33.6){const p=backOut(prog(t,34.0,34.5));$('endLogo').setAttribute('transform',`translate(540,${520+Math.sin(t*4)*10}) scale(${p}) rotate(${Math.sin(t*2.5)*3})`)}
+ cap('c5a',t,34.1,46);cap('c5b',t,34.4,46);cap('c5c',t,36.0,46);cap('co',t,40.2,46);
+};
+render(0);
+</script></body></html>
