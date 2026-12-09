@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#222}
+.sc{width:1080px;height:1080px;position:relative;overflow:hidden;font-family:Cairo,Arial,sans-serif}
+svg{display:block}
+</style></head><body>
+<!-- shared defs -->
+<svg width="0" height="0"><defs>
+<g id="cart">
+ <rect x="-170" y="-210" width="340" height="150" rx="14" fill="#2a2a2e" stroke="#1b1a1b" stroke-width="8"/>
+ <rect x="-150" y="-300" width="300" height="90" rx="10" fill="#1b1a1b" stroke="#1b1a1b" stroke-width="8"/>
+ <text x="0" y="-235" font-size="62" font-weight="900" text-anchor="middle" fill="#ffc43d" font-family="Arial Black,Arial">NOTCH</text>
+ <path d="M-120,-165 q20,-18 40,0 t40,0 M30,-110 l50,-24 M60,-165 l30,30 M-100,-110 q30,16 60,0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+ <rect x="-190" y="-170" width="30" height="14" rx="6" fill="#444" stroke="#1b1a1b" stroke-width="6"/>
+ <g transform="translate(-100,-60)"><circle r="42" fill="#1b1a1b"/><circle r="22" fill="#777"/></g>
+ <g transform="translate(100,-60)"><circle r="42" fill="#1b1a1b"/><circle r="22" fill="#777"/></g>
+</g>
+</defs></svg>
+
+<!-- A: police car -->
+<div class="sc" id="A"><svg width="1080" height="1080" viewBox="0 0 1080 1080">
+ <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2140"/><stop offset="1" stop-color="#3a2f5b"/></linearGradient></defs>
+ <rect width="1080" height="1080" fill="url(#gA)"/>
+ <rect y="760" width="1080" height="320" fill="#2a2a33"/><path d="M0,900 h1080" stroke="#555" stroke-width="6" stroke-dasharray="60 40"/>
+ <circle cx="900" cy="170" r="70" fill="#fff4e8"/>
+ <!-- light glow -->
+ <ellipse cx="400" cy="460" rx="260" ry="150" fill="#db0010" opacity=".18"/><ellipse cx="640" cy="460" rx="260" ry="150" fill="#2a6bff" opacity=".18"/>
+ <g transform="translate(540,800)" stroke="#1b1a1b" stroke-width="9" stroke-linejoin="round">
+  <path d="M-380,-60 q0,-80 80,-90 l90,-8 q50,-110 150,-115 h120 q70,5 100,100 l55,12 q60,12 60,100 z" fill="#fff"/>
+  <path d="M-160,-170 q40,-85 120,-85 h110 l10,110 h-240z" fill="#bfe3ff"/>
+  <path d="M110,-145 l-10,-110 h60 q50,15 70,110z" fill="#bfe3ff"/>
+  <rect x="-380" y="-110" width="760" height="40" fill="#1e3a8a" stroke="none"/>
+  <text x="-20" y="-80" font-size="36" font-weight="900" text-anchor="middle" fill="#fff" stroke="none">شرطة</text>
+  <rect x="-60" y="-300" width="140" height="42" rx="12" fill="#1b1a1b"/>
+  <rect x="-52" y="-292" width="62" height="26" rx="8" fill="#ff2a3a" stroke="none"/><rect x="18" y="-292" width="54" height="26" rx="8" fill="#2a6bff" stroke="none"/>
+  <circle cx="-215" cy="-10" r="62" fill="#1b1a1b"/><circle cx="-215" cy="-10" r="30" fill="#aaa"/>
+  <circle cx="230" cy="-10" r="62" fill="#1b1a1b"/><circle cx="230" cy="-10" r="30" fill="#aaa"/>
+  <rect x="330" y="-110" width="40" height="24" rx="8" fill="#ffc43d"/>
+ </g>
+ <!-- bike in the background -->
+ <g transform="translate(150,830) scale(.45)"><use href="#cart"/></g>
+ <text x="540" y="1010" font-size="64" font-weight="900" text-anchor="middle" fill="#ffc43d" stroke="#1b1a1b" stroke-width="12" paint-order="stroke">البوليس وصل</text>
+</svg></div>
+
+<!-- B: tow truck lifting the cart -->
+<div class="sc" id="B"><svg width="1080" height="1080" viewBox="0 0 1080 1080">
+ <defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a46b"/><stop offset="1" stop-color="#ffd8a8"/></linearGradient></defs>
+ <rect width="1080" height="1080" fill="url(#gB)"/>
+ <rect y="780" width="1080" height="300" fill="#444"/><path d="M0,920 h1080" stroke="#777" stroke-width="6" stroke-dasharray="60 40"/>
+ <g transform="translate(560,790)" stroke="#1b1a1b" stroke-width="9" stroke-linejoin="round">
+  <!-- truck body -->
+  <path d="M-380,-60 v-130 h200 l50,-80 h130 q60,0 70,60 v150 z" fill="#ffc43d"/>
+  <path d="M-130,-260 h110 q40,0 50,50 h-160z" fill="#bfe3ff"/>
+  <rect x="-380" y="-70" width="760" height="40" fill="#e8461e" stroke="none"/>
+  <!-- boom -->
+  <path d="M-350,-190 L-20,-420 L10,-390 L-310,-170z" fill="#e8461e"/>
+  <path d="M-20,-405 v120" stroke="#1b1a1b" stroke-width="9" fill="none"/>
+  <circle cx="-300" cy="-10" r="58" fill="#1b1a1b"/><circle cx="-300" cy="-10" r="26" fill="#aaa"/>
+  <circle cx="240" cy="-10" r="58" fill="#1b1a1b"/><circle cx="240" cy="-10" r="26" fill="#aaa"/>
+  <circle cx="110" cy="-10" r="58" fill="#1b1a1b"/><circle cx="110" cy="-10" r="26" fill="#aaa"/>
+  <!-- lights -->
+  <rect x="40" y="-300" width="70" height="26" rx="8" fill="#ff9d00"/>
+ </g>
+ <!-- lifted cart hanging from the hook -->
+ <g transform="translate(540,640) rotate(-14)"><use href="#cart"/></g>
+ <path d="M540,455 L520,340" stroke="#1b1a1b" stroke-width="8" fill="none"/>
+ <text x="540" y="1010" font-size="64" font-weight="900" text-anchor="middle" fill="#fff" stroke="#1b1a1b" stroke-width="12" paint-order="stroke">الونش شال البايك</text>
+</svg></div>
+
+<!-- C: a person with nothing (faceless, respectful) -->
+<div class="sc" id="C"><svg width="1080" height="1080" viewBox="0 0 1080 1080">
+ <defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3158"/><stop offset="1" stop-color="#5a4c7d"/></linearGradient></defs>
+ <rect width="1080" height="1080" fill="url(#gC)"/>
+ <rect y="800" width="1080" height="280" fill="#2a2a33"/>
+ <g transform="translate(260,860) scale(.8)"><use href="#cart"/></g>
+ <!-- faceless figure, head bowed, pockets turned out -->
+ <g transform="translate(740,830)" stroke="#1b1a1b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-70,0 l-10,-250 h160 l-10,250z" fill="#6b7a99"/>
+  <path d="M-70,-250 q-40,10 -50,90 l30,10 l30,-50z" fill="#6b7a99"/>
+  <path d="M70,-250 q40,10 50,90 l-30,10 l-30,-50z" fill="#6b7a99"/>
+  <!-- turned-out pockets -->
+  <path d="M-62,-140 q-30,5 -34,40 q30,12 52,-10z" fill="#e9e1d1"/>
+  <path d="M62,-140 q30,5 34,40 q-30,12 -52,-10z" fill="#e9e1d1"/>
+  <rect x="-60" y="-310" width="120" height="64" rx="20" fill="#e9c197"/>
+  <path d="M-70,-310 q70,-70 140,0z" fill="#3a3a44"/>
+  <path d="M-78,-312 h156" stroke="#1b1a1b" stroke-width="9"/>
+  <path d="M-50,0 v90 M50,0 v90" stroke="#1b1a1b" stroke-width="14"/>
+ </g>
+ <text x="540" y="1010" font-size="60" font-weight="900" text-anchor="middle" fill="#ffc43d" stroke="#1b1a1b" stroke-width="12" paint-order="stroke">معهوش فلوس</text>
+</svg></div>
+</body></html>
