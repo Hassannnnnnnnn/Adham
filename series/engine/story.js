@@ -2,7 +2,7 @@
 const Story = {};
 Story.init = (cfg) => {
   document.body.innerHTML = `<div id="stage"><svg id="svg" viewBox="0 0 1080 1920" width="1080" height="1920"><defs id="defs"></defs><g id="sc"></g></svg><div id="caps"></div></div>`;
-  document.getElementById('defs').insertAdjacentHTML('beforeend', NB.heroDefs() + `<image id="logoimg" href="${NB.logoSrc}" x="-260" y="-260" width="520" height="520"/>`);
+  document.getElementById('defs').insertAdjacentHTML('beforeend', NB.heroDefs() + `<clipPath id="hclip"><rect x="-260" y="-470" width="520" height="400"/></clipPath>`+`<image id="logoimg" href="${NB.logoSrc}" x="-260" y="-260" width="520" height="520"/>`);
   const caps = document.getElementById('caps');
   cfg.caps.forEach((c, i) => {
     const d = document.createElement('div');
@@ -20,7 +20,7 @@ Story.init = (cfg) => {
       if (o > 0.001) { s += `<g opacity="${o}">${sc.draw(t, t - sc.a)}</g>`; if (sc.hero) mood = sc.hero; }
     });
     document.getElementById('sc').innerHTML = s;
-    if (mood) NB.setHero(mood, t);
+    if (mood) { NB.setHero(mood, t); document.getElementById('tear').setAttribute('opacity', 0); }
     cfg.caps.forEach((c, i) => {
       const d = document.getElementById('cap' + i);
       const p = NB.prog(t, c.a, c.a + 0.25), o = NB.vis(t, c.a, c.b, 0.18);

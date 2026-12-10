@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>نوتش برجر: الحلقة 3</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>نوتش برجر</title>
 <style>
 @font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2)}
 @font-face{font-family:Cairo;font-weight:900;src:url(../fonts/cairo-arabic-900-normal.woff2)}
@@ -11,52 +11,36 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 </style>
 <script src="../engine/lib.js"></script><script src="../engine/scenes.js"></script><script src="../engine/kit.js"></script><script src="../engine/story.js"></script></head><body>
 <script>
-const {person,cart,sparkle,bubble}=SC, ease=SC.ease, pr=SC.pr, street=K.street, DAY=K.DAY, DUSK=K.DUSK, NIGHT=K.NIGHT, burst=K.burst;
+const {person,cart,brand,burgerOpen,sparkle,bubble}=SC, ease=SC.ease, pr=SC.pr, street=K.street, DAY=K.DAY, DUSK=K.DUSK, NIGHT=K.NIGHT, burst=K.burst, N=(x,y,s,o={})=>person(x,y,s,Object.assign({notch:true},o));
 const tri=(x,y,s,r)=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><path d="M0,-60 L56,40 L-56,40 Z" fill="#ffc43d" stroke="#1b1a1b" stroke-width="9" stroke-linejoin="round"/><text y="26" text-anchor="middle" font-size="62" font-weight="900" fill="#1b1a1b" font-family="CairoL">!</text></g>`;
 const win=(id,x,y,w,h,inner)=>`<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><rect x="${x-14}" y="${y-14}" width="${w+28}" height="${h+28}" rx="10" fill="#7a5a3a" stroke="#1b1a1b" stroke-width="8"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#3d4466"/><g clip-path="url(#${id})">${inner}</g><rect x="${x}" y="${y+h-22}" width="${w}" height="22" fill="#6b4e30" stroke="#1b1a1b" stroke-width="6"/>`;
-const scenes=[
- {a:0,b:3.7,hero:'happy',draw:(t,l)=>K.intro(t)},
- {a:3.4,b:9.2,draw:(t,l)=>{let c='';for(let i=0;i<2;i++){const d=i?-1:1,x=((l*330*d+i*700)%1700+1700)%1700-300;c+=K.car(x,1475,.7,i?'#d6202e':'#2a6bff',d,l)}
-   let sw='';for(let i=0;i<3;i++){const p=((l*1.2+i/3)%1);sw+=`<path d="M${705+i*28},${935+p*110} q-9,-16 0,-26 q9,10 0,26" fill="#7ec8ff" stroke="#1b1a1b" stroke-width="3" opacity="${1-p}"/>`}
-   return street(t,DAY,l*10)+`<circle cx="860" cy="260" r="${120+8*Math.sin(l*3)}" fill="#fff3b0" stroke="#ffb300" stroke-width="10"/>`+c+cart(380,1500,1.5,{t,rot:0})+
-   person(740,1560,1.75,{apron:true,cap:true,face:'frown',aR:[110+Math.sin(l*5)*22,100],look:-1})+sw}},
- {a:9.0,b:13.5,draw:(t,l)=>{const dark=.5-.5*Math.cos(l*1.7),n=1+Math.floor(l*1.4),sc=Math.sin(l*15)*22,np=Math.min(6,1+Math.floor(l*1.5));
-   let plates='';for(let i=0;i<np;i++)plates+=SC.plate(480,1110-i*16,1.1);
-   return street(t,DAY,0)+`<rect width="1080" height="1920" fill="#14162b" opacity="${dark*.65}"/>`+
-   `<rect x="190" y="1108" width="400" height="22" rx="6" fill="#8b5a2b" stroke="#1b1a1b" stroke-width="7"/><path d="M230,1130 V1500 M550,1130 V1500" stroke="#1b1a1b" stroke-width="14"/>`+
-   SC.bucket(300,1108,1.1,l)+plates+
-   person(760,1560,1.75,{apron:true,cap:true,face:'smile',flip:-1,aR:[75,35+sc*.3],bob:Math.sin(l*15)*3})+SC.sponge(412+sc,1068,-20+sc,1)+
-   `<text x="860" y="640" text-anchor="middle" font-size="84" font-weight="900" fill="#fff" stroke="#1b1a1b" stroke-width="12" paint-order="stroke" font-family="Cairo">اليوم ${n}</text>`}},
- {a:13.3,b:16.2,draw:(t,l)=>{let c=K.car(((l*300)%1600)-250,1475,.7,'#2a6bff',1,l);const op=.5+.5*Math.sin(l*3);
-   return street(t,DAY,0)+c+cart(300,1500,1.3,{t,rot:0})+SC.fridge(640,1500,1.5,{open:op})+SC.fridge(790,1500,1.5)+
-   person(((l*420)%1500)-200,1650,1.4,{shirt:'#2f9e6b',face:'flat',walk:l*9,bob:Math.abs(Math.sin(l*9))*6})+person(900+0,1580,1.0,{apron:true,cap:true,face:'frown',look:-1,flip:-1,aR:[20,0]})}},
- {a:16.0,b:19.2,draw:(t,l)=>{const s=1.25-.45*ease.io(pr(l,0,3));
-   let lamp=`<rect x="130" y="900" width="18" height="600" fill="#3a3a44" stroke="#1b1a1b" stroke-width="6"/><circle cx="139" cy="880" r="150" fill="#ffd27a" opacity=".2"/><circle cx="139" cy="880" r="34" fill="#ffd27a" stroke="#1b1a1b" stroke-width="6"/>`;
-   const paper=`<g transform="translate(${((l*220)%1500)-200},${1560-Math.abs(Math.sin(l*4))*60}) rotate(${l*260})"><rect x="-26" y="-20" width="52" height="40" fill="#fff" stroke="#1b1a1b" stroke-width="5"/></g>`;
-   return street(t,DUSK,0,false)+lamp+`<ellipse cx="540" cy="${1510}" rx="${300*s}" ry="22" fill="rgba(0,0,0,.25)"/>`+`<g transform="translate(540,1500) scale(${s}) translate(-540,-1500)">`+cart(400,1500,1.4,{t,rot:0})+person(700,1560,1.7,{apron:true,cap:true,face:'flat',look:-1})+`</g>`+paper}},
- {a:18.9,b:23.7,draw:(t,l)=>{const lean=Math.sin(l*3)*14,one=(x,y,id,dx,f)=>win(id,x,y,300,360,person(x+150+lean*dx,y+700,1.6,{face:f,shirt:['#8a4f7d','#4f8a6a','#c2563a'][dx+1],skin:['#c68e60','#e0b48a','#b57a4e'][dx+1],look:0,aL:[40+Math.sin(l*4)*20,40],aR:[0,0],bob:Math.sin(l*3+dx)*5}));
-   return SC.sky('#a9b8d4','#e8dcc8')+`<rect y="110" width="1080" height="1250" fill="#c9b79c" stroke="#1b1a1b" stroke-width="8"/>`+one(70,330,'wa',-1,'frown')+one(710,330,'wb',1,'frown')+one(390,800,'wc',0,'frown')+
-   `<rect y="1360" width="1080" height="560" fill="#4a4a54"/><rect y="1360" width="1080" height="16" fill="#8d8d99" stroke="#1b1a1b" stroke-width="5"/>`+cart(700,1590,1.15,{t,rot:0})+person(330,1690,1.5,{apron:true,cap:true,face:'flat',look:0})}},
- {a:23.5,b:28.4,draw:(t,l)=>{let f='';for(let i=0;i<10;i++){const left=i%2,x=left?110+(i*53)%170:800+(i*47)%170,p=((l*.75+i*.19)%1);f+=tri(x,-100+p*1300,.9,Math.sin(l*3+i)*18)}
-   return burst(t,540,820)+f+person(540,1660+Math.sin(l*8)*5,2.15,{apron:true,cap:true,face:'flat',aL:[150,30],aR:[150,30]})+sparkle(260,620,36,l*80)+sparkle(850,560,30,-l*70)}},
- {a:28.2,b:34.8,hero:'happy',draw:(t,l)=>K.question(t,l)},
- {a:34.6,b:40,draw:(t,l)=>K.outro(l)}
-];
-const caps=[K.capIntro,
- {a:3.8,b:6.5,top:330,size:90,html:'عربية صغيرة<br>في الشارع'},
- {a:6.6,b:9,top:330,size:96,html:'والموضوع كان صعب',color:'#ffc43d'},
- {a:9.4,b:11.3,top:240,size:96,html:'كل يوم أفتح'},
- {a:11.4,b:13.4,top:240,size:96,html:'وأغسل كل حاجة',color:'#ffc43d'},
- {a:13.7,b:15.6,top:240,size:92,html:'حتى التلاجات'},
- {a:15.7,b:16.4,top:240,size:92,html:'كانت في الشارع',color:'#ffc43d'},
- {a:16.6,b:19,top:330,size:130,html:'وكنت لوحدي',color:'#fff'},
- {a:19.4,b:21.5,top:150,size:80,html:'والسكان اللي حواليّا'},
- {a:21.6,b:23.6,top:150,size:80,html:'مكنوش راضيين<br>عن الوقفة',color:'#ffc43d'},
- {a:23.9,b:25.9,top:230,size:110,html:'كل يوم مشكلة'},
- {a:26,b:28.2,top:230,size:92,html:'بس قررت أتحدى<br>كل ده',color:'#ffc43d'},
- {a:28.5,b:32.2,top:300,size:74,html:'إيه أصعب حاجة واجهتوها<br>في أول أي حاجة؟'},
- {a:32.3,b:34.5,top:640,size:64,html:'قولولي في الكومنت',color:'#ffc43d'},
- ...K.capsEnd(3,34.6)
-];
-Story.init({dur:40,scenes,caps});
+const stars=(t)=>{let s='';const r=NB.rand(5);for(let i=0;i<40;i++){s+=`<circle cx="${r()*1080}" cy="${r()*1100}" r="${2+r()*3}" fill="#fff" opacity="${.4+.6*Math.abs(Math.sin(t*2+i))}"/>`}return s};
+const popv=(l,s)=>Math.max(0,NB.backOut(pr(l,s,s+.35)));
+const qmark=(x,y,l)=>`<text x="${x}" y="${y-Math.abs(Math.sin(l*3))*20}" text-anchor="middle" font-size="190" font-weight="900" fill="#ffc43d" stroke="#1b1a1b" stroke-width="14" paint-order="stroke" font-family="CairoL">?</text>`;
+const scenes=[{a:0,b:5.18,hero:'sad',draw:(t,l)=>street(t,DUSK,0)+cart(330,1500,1.25,{t,rot:0})+N(700,1560,1.75,{look:-1,aR:[20,0],aL:[20,0]})+K.car(((l*180)%1500)-200,1470,.6,'#2a6bff',1,l)},
+ {a:4.98,b:8.24,hero:'sad',draw:(t,l)=>(()=>{let c='';for(let i=0;i<2;i++){const d=i?-1:1,x=((l*330*d+i*700)%1700+1700)%1700-300;c+=K.car(x,1475,.7,i?'#d6202e':'#2a6bff',d,l)}let sw='';for(let i=0;i<3;i++){const p=((l*1.2+i/3)%1);sw+=`<path d="M${705+i*28},${935+p*110} q-9,-16 0,-26 q9,10 0,26" fill="#7ec8ff" stroke="#1b1a1b" stroke-width="3" opacity="${1-p}"/>`}return street(t,DAY,l*10)+`<circle cx="860" cy="260" r="${120+8*Math.sin(l*3)}" fill="#fff3b0" stroke="#ffb300" stroke-width="10"/>`+c+cart(380,1500,1.5,{t,rot:0})+N(740,1560,1.75,{look:-1,aR:[110+Math.sin(l*5)*22,100]})+sw})()},
+ {a:8.04,b:11.7,hero:'happy',draw:(t,l)=>(()=>{const dark=.5-.5*Math.cos(l*1.7),n=1+Math.floor(l*1.4),sc=Math.sin(l*15)*22,np=Math.min(6,1+Math.floor(l*1.5));let plates='';for(let i=0;i<np;i++)plates+=SC.plate(480,1110-i*16,1.1);return street(t,DAY,0)+`<rect width="1080" height="1920" fill="#14162b" opacity="${dark*.65}"/>`+`<rect x="190" y="1108" width="400" height="22" rx="6" fill="#8b5a2b" stroke="#1b1a1b" stroke-width="7"/><path d="M230,1130 V1500 M550,1130 V1500" stroke="#1b1a1b" stroke-width="14"/>`+SC.bucket(300,1108,1.1,l)+plates+N(760,1560,1.75,{flip:-1,aR:[75,35+sc*.3],bob:Math.sin(l*15)*3})+SC.sponge(412+sc,1068,-20+sc,1)+`<text x="860" y="640" text-anchor="middle" font-size="84" font-weight="900" fill="#fff" stroke="#1b1a1b" stroke-width="12" paint-order="stroke" font-family="Cairo">اليوم ${n}</text>`})()},
+ {a:11.5,b:14.52,hero:'happy',draw:(t,l)=>(()=>{const op=.5+.5*Math.sin(l*3);return street(t,DAY,0)+K.car(((l*300)%1600)-250,1475,.7,'#2a6bff',1,l)+cart(300,1500,1.3,{t,rot:0})+SC.fridge(640,1500,1.5,{open:op})+SC.fridge(790,1500,1.5)+person(((l*420)%1500)-200,1650,1.4,{shirt:'#2f9e6b',face:'flat',walk:l*9,bob:Math.abs(Math.sin(l*9))*6})+N(1000,1580,1.0,{flip:-1,aR:[20,0]})})()},
+ {a:14.32,b:17.18,hero:'sad',draw:(t,l)=>(()=>{const s=1.25-.45*ease.io(pr(l,0,3));const lamp=`<rect x="130" y="900" width="18" height="600" fill="#3a3a44" stroke="#1b1a1b" stroke-width="6"/><circle cx="139" cy="880" r="150" fill="#ffd27a" opacity=".2"/><circle cx="139" cy="880" r="34" fill="#ffd27a" stroke="#1b1a1b" stroke-width="6"/>`;const paper=`<g transform="translate(${((l*220)%1500)-200},${1560-Math.abs(Math.sin(l*4))*60}) rotate(${l*260})"><rect x="-26" y="-20" width="52" height="40" fill="#fff" stroke="#1b1a1b" stroke-width="5"/></g>`;return street(t,DUSK,0,false)+lamp+`<ellipse cx="540" cy="1510" rx="${300*s}" ry="22" fill="rgba(0,0,0,.25)"/>`+`<g transform="translate(540,1500) scale(${s}) translate(-540,-1500)">`+cart(400,1500,1.4,{t,rot:0})+N(700,1560,1.7,{look:-1})+`</g>`+paper})()},
+ {a:16.98,b:21.6,hero:'sad',draw:(t,l)=>(()=>{const lean=Math.sin(l*3)*14,one=(x,y,id,dx,f)=>win(id,x,y,300,360,person(x+150+lean*dx,y+700,1.6,{face:f,shirt:['#8a4f7d','#4f8a6a','#c2563a'][dx+1],skin:['#c68e60','#e0b48a','#b57a4e'][dx+1],look:0,aL:[40+Math.sin(l*4)*20,40],aR:[0,0],bob:Math.sin(l*3+dx)*5}));return SC.sky('#a9b8d4','#e8dcc8')+`<rect y="110" width="1080" height="1250" fill="#c9b79c" stroke="#1b1a1b" stroke-width="8"/>`+one(70,330,'wa',-1,'frown')+one(710,330,'wb',1,'frown')+one(390,800,'wc',0,'frown')+`<rect y="1360" width="1080" height="560" fill="#4a4a54"/><rect y="1360" width="1080" height="16" fill="#8d8d99" stroke="#1b1a1b" stroke-width="5"/>`+cart(700,1590,1.15,{t,rot:0})+N(330,1690,1.5,{look:0})})()},
+ {a:21.4,b:26.02,hero:'fire',draw:(t,l)=>(()=>{let f='';for(let i=0;i<10;i++){const left=i%2,x=left?110+(i*53)%170:800+(i*47)%170,p=((l*.75+i*.19)%1);f+=tri(x,-100+p*1300,.9,Math.sin(l*3+i)*18)}return burst(t,540,820)+f+N(540,1700+Math.sin(l*8)*5,2.15,{aL:[150,30],aR:[150,30]})+sparkle(260,620,36,l*80)+sparkle(850,560,30,-l*70)})()},
+ {a:25.82,b:33.0,hero:'happy',draw:(t,l)=>K.question(t,l)},
+ {a:32.8,b:41.1,hero:null,draw:(t,l)=>K.outro(l)}];
+const caps=[{a:0.3,b:2.9,top:260,size:84,html:'قررت أنافس<br>البراندات الكبيرة',color:'#fff'},
+ {a:2.9,b:5.03,top:260,size:84,html:'بس الموضوع<br>ما كانش سهل',color:'#ffc43d'},
+ {a:5.28,b:8.09,top:330,size:88,html:'كنت بوقف بعربية<br>صغيرة في الشارع',color:'#fff'},
+ {a:8.34,b:9.95,top:240,size:96,html:'كل يوم أفتح',color:'#fff'},
+ {a:10.01,b:11.55,top:240,size:96,html:'وأغسل الحاجات',color:'#ffc43d'},
+ {a:11.8,b:13.21,top:240,size:92,html:'حتى التلاجات',color:'#fff'},
+ {a:13.29,b:14.37,top:240,size:92,html:'كانت في الشارع',color:'#ffc43d'},
+ {a:14.62,b:17.03,top:330,size:130,html:'وكنت لوحدي',color:'#fff'},
+ {a:17.28,b:19.16,top:150,size:80,html:'والسكان اللي حواليّا',color:'#fff'},
+ {a:19.28,b:21.45,top:150,size:80,html:'مكنوش راضيين<br>عن الوقفة',color:'#ffc43d'},
+ {a:21.7,b:23.79,top:230,size:110,html:'كل يوم مشكلة',color:'#fff'},
+ {a:23.87,b:25.87,top:230,size:92,html:'بس قررت أتحدى<br>كل ده',color:'#ffc43d'},
+ {a:26.12,b:30.29,top:300,size:74,html:'إيه أصعب حاجة واجهتوها<br>في أول أي حاجة؟',color:'#fff'},
+ {a:30.43,b:32.85,top:640,size:64,html:'اكتبولي في الكومنت',color:'#ffc43d'},
+ {a:33.0,b:41.1,top:1130,size:78,html:'الحلقة 3 من 30',color:'#e8461e'},
+ {a:33.3,b:41.1,top:1310,size:66,html:'ومع كل ده كنت شايف<br>حاجة أكبر',color:'#fff'}];
+Story.init({dur:41.1,scenes,caps});
 </script></body></html>

@@ -23,7 +23,8 @@ const arm = (sx, sy, a1, a2, side, col, hand) => {
 // ---------- person ----------
 SC.person = (x, y, s, o = {}) => {
   o = Object.assign({ skin: '#d9a273', hair: '#1b1a1b', shirt: '#4a6fa5', pants: '#2b2b40', face: 'smile', aL: [0, 0], aR: [0, 0],
-    walk: null, flip: 1, apron: false, cap: false, bob: 0, look: 0, scarf: null }, o);
+    walk: null, flip: 1, apron: false, cap: false, bob: 0, look: 0, scarf: null, notch: false }, o);
+  if (o.notch) { o.apron = true; o.skin = '#e9c197'; }
   let lL = [0, 0], lR = [0, 0];
   if (o.walk !== null) { lL = [Math.sin(o.walk) * 30, 8]; lR = [-Math.sin(o.walk) * 30, 8]; }
   const leg = (hx, a) => {
@@ -55,15 +56,16 @@ SC.person = (x, y, s, o = {}) => {
     ${arm(-40, -278, o.aL[0], o.aL[1], -1, o.apron ? '#1b1a1b' : o.shirt, o.skin)}
     ${leg(-22, lL)}${leg(22, lR)}
     ${torso}
-    <rect x="-14" y="-316" width="28" height="30" fill="${o.skin}" stroke="${INK}" stroke-width="6"/>
+    ${o.notch ? '' : `<rect x="-14" y="-316" width="28" height="30" fill="${o.skin}" stroke="${INK}" stroke-width="6"/>`}
     ${arm(40, -278, o.aR[0], o.aR[1], 1, o.apron ? '#1b1a1b' : o.shirt, o.skin)}
+    ${o.notch ? `<g transform="translate(0,-352) scale(.5) translate(0,237)"><use href="#hero" clip-path="url(#hclip)"/></g>` : `
     <circle cx="0" cy="-352" r="52" fill="${o.skin}" stroke="${INK}" stroke-width="8"/>
     <ellipse cx="-52" cy="-350" rx="9" ry="13" fill="${o.skin}" stroke="${INK}" stroke-width="5"/><ellipse cx="52" cy="-350" rx="9" ry="13" fill="${o.skin}" stroke="${INK}" stroke-width="5"/>
     ${hair}
     ${e(-19)}${e(19)}
     <path d="M${-32},${-370 + brow[0]} L${-8},${-372 + brow[1]}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
     <path d="M${32},${-370 + brow[0]} L${8},${-372 + brow[1]}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
-    ${face}${sc}
+    ${face}${sc}`}
   </g>`;
 };
 
