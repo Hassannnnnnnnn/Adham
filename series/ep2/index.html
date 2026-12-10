@@ -22,7 +22,7 @@ const scenes=[{a:0,b:7.82,hero:'sad',draw:(t,l)=>street(t,DUSK,0)+cart(330,1500,
  {a:10.36,b:15.22,hero:'sad',draw:(t,l)=>(()=>{const w=150-80*ease.io(pr(l,.6,3.4)),w4=Math.sin(l*4)*30;return `<rect width="1080" height="1920" fill="#f2e7d3"/><rect y="1300" width="1080" height="620" fill="#c79a63"/><rect y="1296" width="1080" height="12" fill="#1b1a1b"/>`+burgerOpen(540,1220,2.5,w,60*ease.io(pr(l,0,.5)))+`<g transform="translate(${760+Math.sin(l*3)*30},${820-Math.sin(l*3)*20}) rotate(-20)"><circle r="120" fill="rgba(190,230,255,.45)" stroke="#1b1a1b" stroke-width="16"/><path d="M85,85 L190,190" stroke="#1b1a1b" stroke-width="26" stroke-linecap="round"/></g>`+N(190,1960,1.6,{look:1})+`<text x="250" y="560" font-size="58" font-weight="900" text-anchor="middle" fill="#1b1a1b" font-family="Cairo">الأسعار</text><path d="M250,${690-w4} L250,610 M216,${640-w4*.6} L250,600 L284,${640-w4*.6}" stroke="#d6202e" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="830" y="560" font-size="58" font-weight="900" text-anchor="middle" fill="#1b1a1b" font-family="Cairo">الجودة</text><path d="M830,600 L830,${690+w4} M796,${650+w4*.6} L830,${700+w4*.6} L864,${650+w4*.6}" stroke="#555" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`})()},
  {a:15.02,b:18.68,hero:'fire',draw:(t,l)=>burst(t,540,820)+N(540,1680+Math.sin(l*8)*6,2.2,{aR:[160,30],aL:[20,0]})+sparkle(190,500,40,l*80)+sparkle(900,640,32,-l*70)+sparkle(820,420,24,l*50)},
  {a:18.48,b:24.38,hero:'happy',draw:(t,l)=>(()=>{const z=1+.35*ease.io(pr(l,0,5)),bz=1.7-.55*ease.io(pr(l,0,5));return street(t,DAY,0)+brand(830,1500,bz,{shake:true,t})+cart(300,1500,1.3*z,{t,rot:0})+N(600,1560,1.6,{aR:[70,50],look:-1,bob:Math.sin(l*8)*5})+(()=>{let s='';for(let i=0;i<3;i++){const p=((l*.5+i/3)%1);s+=`<g transform="translate(${300+i*40},${1050-p*500}) scale(.25)" opacity="${1-p}">${NB.burger()}</g>`}return s})()+`<text x="540" y="620" text-anchor="middle" font-size="150" font-weight="900" fill="#ffc43d" stroke="#1b1a1b" stroke-width="14" paint-order="stroke" font-family="CairoL">VS</text>`})()},
- {a:24.18,b:33.2,hero:null,draw:(t,l)=>K.outro(l)}];
+ {a:24.18,b:32.5,hero:null,draw:(t,l)=>K.outro(l)}];
 const caps=[{a:0.3,b:3.1,top:260,size:84,html:'كملت... وماسمعتش<br>كلامهم',color:'#fff'},
  {a:3.25,b:5.83,top:260,size:84,html:'بس إيه اللي خلاني<br>أبدأ أصلًا؟',color:'#ffc43d'},
  {a:5.97,b:7.67,top:260,size:84,html:'تعالوا نرجع للأول',color:'#fff'},
@@ -33,7 +33,7 @@ const caps=[{a:0.3,b:3.1,top:260,size:84,html:'كملت... وماسمعتش<br>�
  {a:16.54,b:18.53,top:260,size:100,html:'ده اللي هدخل فيه',color:'#ffc43d'},
  {a:18.78,b:21.51,top:230,size:88,html:'هعمل فيه<br>أحسن حاجة',color:'#fff'},
  {a:21.61,b:24.23,top:230,size:88,html:'وأنافس البراندات<br>الكبيرة',color:'#ffc43d'},
- {a:24.38,b:33.2,top:1130,size:78,html:'الحلقة 2 من 30',color:'#e8461e'},
- {a:24.68,b:33.2,top:1310,size:66,html:'أول يوم وقفت فيه<br>في الشارع... إيه اللي حصل؟',color:'#fff'}];
-Story.init({dur:33.2,scenes,caps});
+ {a:24.38,b:32.5,top:1130,size:78,html:'الحلقة 2 من 30',color:'#e8461e'},
+ {a:24.68,b:32.5,top:1310,size:66,html:'أول يوم وقفت فيه<br>في الشارع... إيه اللي حصل؟',color:'#fff'}];
+Story.init({dur:32.5,scenes,caps});
 </script></body></html>
