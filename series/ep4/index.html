@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>نوتش برجر: الحلقة 4</title>
+<style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(../fonts/cairo-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0}svg{position:absolute;inset:0}
+.cap{position:absolute;left:50px;right:50px;text-align:center;font-family:Cairo,CairoL;font-weight:900;opacity:0;line-height:1.3;-webkit-text-stroke:12px #1b1a1b;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.3)}
+.pill{white-space:nowrap;display:inline-block;padding:16px 38px;border-radius:999px;background:#1b1a1b;-webkit-text-stroke:0}
+</style>
+<script src="../engine/lib.js"></script><script src="../engine/scenes.js"></script><script src="../engine/kit.js"></script><script src="../engine/story.js"></script></head><body>
+<script>
+const {person,cart,sparkle,bubble,egypt,pin,globe}=SC, ease=SC.ease, pr=SC.pr, street=K.street, DAY=K.DAY, DUSK=K.DUSK, NIGHT=K.NIGHT, burst=K.burst;
+const stars=(t)=>{let s='';const r=NB.rand(5);for(let i=0;i<40;i++){s+=`<circle cx="${r()*1080}" cy="${r()*1100}" r="${2+r()*3}" fill="#fff" opacity="${.4+.6*Math.abs(Math.sin(t*2+i))}"/>`}return s};
+const popv=(l,s)=>Math.max(0,NB.backOut(pr(l,s,s+.35)));
+const scenes=[
+ {a:0,b:3.7,hero:'happy',draw:(t,l)=>K.intro(t)},
+ {a:3.4,b:9.2,draw:(t,l)=>{const up=ease.io(pr(l,1.4,2.6));let pins='';
+   SC.CITIES.forEach((c,i)=>{const p=popv(l,2.7+i*.35);if(p>0)pins+=SC.pin(SC.egX(c[0],900,90),SC.egY(c[1],760,560)+0,p*.85)});
+   return `<rect width="1080" height="1920" fill="#14162b"/>`+stars(t)+
+   `<g transform="translate(0,${up*1100})">`+cart(540,1500,1.3,{t,rot:0})+person(840,1560,1.5,{apron:true,cap:true,face:'smile',look:0,aR:[150,20]})+`<use href="#logoimg" transform="translate(540,${760+Math.sin(l*2)*14}) scale(${.55+.05*Math.sin(l*4)})"/><circle cx="540" cy="760" r="${220+14*Math.sin(l*4)}" fill="#ffc43d" opacity=".12"/></g>`+
+   `<g transform="translate(0,${(1-up)*1300})">`+`<text x="540" y="470" text-anchor="middle" font-size="96" font-weight="900" fill="#ffc43d" stroke="#1b1a1b" stroke-width="12" paint-order="stroke" font-family="Cairo" opacity="0">مصر</text>`+egypt(90,560,900,760)+pins+`</g>`}},
+ {a:9.3,b:12.0,draw:(t,l)=>{let pins='';[[-.9,.1],[.3,-.6],[1.0,.4],[-.4,.7],[.7,-.1],[-1.4,-.3],[.1,.2]].forEach((a,i)=>{const p=popv(l,.2+i*.2),ang=a[0]*2+l*.6;if(p>0&&Math.cos(ang)>-.2)pins+=SC.pin(540+Math.sin(ang)*330,860+a[1]*300,p*.8)});
+   return `<rect width="1080" height="1920" fill="#14162b"/>`+stars(t)+SC.globe(540,860,390,l*1.2)+pins}},
+ {a:11.8,b:16.6,draw:(t,l)=>{const sunY=1500-520*ease.out(pr(l,0,4));let rays='';for(let i=0;i<14;i++){const a=i*Math.PI/7+t*.3;rays+=`<path d="M540,${sunY} L${540+Math.cos(a)*1500},${sunY+Math.sin(a)*1500} L${540+Math.cos(a+.1)*1500},${sunY+Math.sin(a+.1)*1500}Z" fill="#ffe082" opacity=".18"/>`}
+   return SC.sky('#2d1b4e','#ff9f4a')+rays+`<circle cx="540" cy="${sunY}" r="190" fill="#fff3b0" stroke="#ffb300" stroke-width="10"/>`+SC.ground(1500,'#34343f','#d8d8e0')+cart(330,1500,1.4,{t,rot:0})+
+   person(720,1560,1.8,{apron:true,cap:true,face:'smile',look:0,aL:[20,0],aR:[155,20],bob:Math.sin(l*3)*4})+sparkle(240,640,34,l*80)+sparkle(880,700,28,-l*60)}},
+ {a:16.4,b:22.2,draw:(t,l)=>{const q=pr(l,0,5.5),ang=Math.PI*(1-q),sx=540+Math.cos(ang)*420,sy=1100-Math.sin(ang)*700,dark=Math.max(0,Math.sin(Math.PI*q*1.0))*.0+ (q>.45&&q<.75?.5:0);
+   return street(t,DAY,0)+`<circle cx="${sx}" cy="${sy}" r="120" fill="#fff3b0" stroke="#ffb300" stroke-width="10"/>`+`<rect width="1080" height="1920" fill="#14162b" opacity="${dark}"/>`+
+   cart(340,1500,1.4,{t,rot:0})+person(700,1560,1.75,{apron:true,cap:true,face:'flat',aL:[40,-95],aR:[40,-95],look:0})}},
+ {a:22.1,b:26.6,draw:(t,l)=>{const spots=[[240,0.1],[520,0.9],[800,1.7]];let ppl='';spots.forEach((s,i)=>{const q=ease.out(pr(l,s[1],s[1]+1.2)),x=(i%2?1250:-150)+(s[0]-(i%2?1250:-150))*q,arrived=q>=1,face=arrived?'wow':'smile';
+     ppl+=person(x,1700,1.5,{shirt:['#2f9e6b','#8a4f7d','#c2563a'][i],skin:['#c68e60','#e0b48a','#b57a4e'][i],face,walk:arrived?null:l*10,flip:i%2?-1:1,bob:arrived?Math.sin(l*8+i)*4:Math.abs(Math.sin(l*10))*6,aR:arrived?[120,70]:[0,0]});
+     if(arrived){ppl+=`<g transform="translate(${x+(i%2?-1:1)*90},${1180+Math.sin(l*8+i)*4}) scale(.26)">${NB.burger()}</g>`+sparkle(x+(i%2?60:-60),760,28,l*100)+`<text x="${x}" y="${650}" text-anchor="middle" font-size="110" font-weight="900" fill="#e8461e" stroke="#1b1a1b" stroke-width="10" paint-order="stroke" font-family="CairoL">!</text>`}});
+   return street(t,DAY,0)+cart(540,1500,1.15,{t,rot:0})+person(560,1500,1.15,{apron:true,cap:true,face:'smile',aR:[80,40],flip:-1,bob:Math.sin(l*8)*3})+ppl}},
+ {a:26.4,b:31.0,hero:'happy',draw:(t,l)=>K.question(t,l)},
+ {a:30.8,b:36,draw:(t,l)=>K.outro(l)}
+];
+const caps=[K.capIntro,
+ {a:3.8,b:5.4,top:260,size:84,html:'من أول يوم'},
+ {a:5.5,b:9.3,top:210,size:78,html:'اللوجو ده لازم<br>يفتح في مصر كلها',color:'#ffc43d'},
+ {a:9.5,b:11.8,top:180,size:100,html:'ويخرج برّه<br>مصر كمان',color:'#ffc43d'},
+ {a:12,b:14.3,top:240,size:96,html:'فقررت أقبل التحدي'},
+ {a:14.4,b:16.4,top:240,size:96,html:'بتوفيق من ربنا',color:'#ffc43d'},
+ {a:16.9,b:18.6,top:230,size:110,html:'وكنت مصمم'},
+ {a:18.7,b:21.9,top:230,size:84,html:'أفضل واقف على عربية<br>صغيرة في الشارع',color:'#ffc43d'},
+ {a:22.4,b:24.3,top:230,size:96,html:'والناس كانت بتيجي'},
+ {a:24.4,b:26.3,top:230,size:92,html:'وتتفاجئ من<br>الكواليتي',color:'#ffc43d'},
+ {a:26.9,b:30.8,top:330,size:78,html:'تفتكروا اللوجو ده<br>هيوصل فين؟'},
+ {a:28.8,b:30.8,top:640,size:64,html:'قولولي في الكومنت',color:'#ffc43d'},
+ ...K.capsEnd(4,30.8)
+];
+Story.init({dur:36,scenes,caps});
+</script></body></html>
