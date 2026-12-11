@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>test</title><style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(../fonts/cairo-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}#stage{position:absolute;inset:0}svg{position:absolute;inset:0}
+</style><script src="../engine/lib.js"></script><script src="../engine/scenes.js"></script><script src="../engine/kit.js"></script><script src="../engine/story.js"></script><script src="../engine/mg.js"></script></head><body><script>
+Story.init({dur:7,scenes:[],caps:[]});
+document.getElementById('defs').insertAdjacentHTML('beforeend',MG.grainDefs);
+const {spring,pr,eo,eio,cl}=MG;
+const blob=(cx,cy,R,t,k=0)=>{let d='';for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,r=R+Math.sin(a*3+t*2+k)*R*.12+Math.sin(a*5-t*3)*R*.07+Math.sin(a*2+t)*R*.08;d+=(i?'L':'M')+(cx+Math.cos(a)*r)+','+(cy+Math.sin(a)*r);}return '<path d="'+d+'Z" />';};
+const sceneA=(t)=>{ // price up / quality down bars
+ let w='<rect width="1080" height="1920" fill="#f2e7d3"/>';
+ for(let i=0;i<20;i++)for(let j=0;j<12;j++)w+='<circle cx="'+(60+i*55+((t*30)%55))+'" cy="'+(140+j*160)+'" r="5" fill="#d9c9aa"/>';
+ const p=spring(t,.35,{k:120,d:12}), q=spring(t,.55,{k:120,d:12});
+ const bar=(x,h,col,lab)=>'<g><rect x="'+(x-130)+'" y="'+(1500-h)+'" width="260" height="'+h+'" rx="18" fill="'+col+'" stroke="#1b1a1b" stroke-width="10"/><text x="'+x+'" y="1600" text-anchor="middle" font-size="84" font-weight="900" font-family="Cairo" fill="#1b1a1b">'+lab+'</text></g>';
+ w+=bar(300,320+560*p,'#d6202e','الأسعار')+bar(780,Math.max(60,900-640*q),'#7a7a85','الجودة');
+ // arrows
+ w+='<path d="M300,'+(1500-340-560*p)+' l0,-60 m-40,40 l40,-50 l40,50" stroke="#1b1a1b" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ w+='<path d="M780,'+(Math.min(1440,1500-Math.max(60,900-640*q)+80))+' l0,70 m-40,-30 l40,40 l40,-40" stroke="#1b1a1b" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ w+=MG.word('الفرق',540,520,t,.1,{size:230,rot:-6,rest:-2,fill:'#ffe082'});
+ return w;};
+const sceneB=(t)=>{ // cart hero + orbiting burgers
+ let w='<rect width="1080" height="1920" fill="#ffc43d"/><circle cx="540" cy="1000" r="'+(520*spring(t,.1,{k:100,d:10}))+'" fill="#e8461e"/>';
+ for(let i=0;i<12;i++){const a=i*Math.PI/6+t*.5;w+='<path d="M540,1000 L'+(540+Math.cos(a)*1700)+','+(1000+Math.sin(a)*1700)+' L'+(540+Math.cos(a+.1)*1700)+','+(1000+Math.sin(a+.1)*1700)+'Z" fill="#fff" opacity=".13"/>';}
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5+t*1.4,rr=470;w+='<g transform="translate('+(540+Math.cos(a)*rr)+','+(1000+Math.sin(a)*rr*.55)+') scale('+(.3+.05*Math.sin(t*5+i))+')">'+NB.burger()+'</g>';}
+ const cs=spring(t,.2,{k:150,d:11});
+ w+=SC.cart(540,1250,1.7*Math.max(.001,cs),{t,rot:t*80});
+ w+=MG.word('أحسن حاجة',540,500,t,.55,{size:165,rot:7,rest:2,fill:'#fff4e8'});
+ return w;};
+const sceneC=(t)=>{ // liquid blob + logo
+ let w='<rect width="1080" height="1920" fill="#1b1a1b"/>';
+ w+='<g fill="#e8461e" opacity=".9">'+blob(540,900,470*Math.max(.001,spring(t,.05,{k:90,d:10})),t,0)+'</g><g fill="#ffc43d" opacity=".85">'+blob(540,900,340*Math.max(.001,spring(t,.2,{k:90,d:10})),t,2)+'</g><g fill="#1b1a1b">'+blob(540,900,250*Math.max(.001,spring(t,.35,{k:90,d:10})),t,4)+'</g>';
+ const lp=spring(t,.45,{k:130,d:9});
+ w+='<use href="#logoimg" transform="translate(540,900) scale('+(Math.max(.001,lp)*.9)+') rotate('+((1-Math.min(1,lp))*20)+')"/>';
+ w+=MG.ring(t,.45,540,900,'#fff',640);
+ w+=MG.word('نوتش برجر',540,1500,t,.9,{size:170,rot:-5,rest:0,fill:'#ffc43d'});
+ return w;};
+window.render=t=>{
+ let w;
+ if(t<2.45) w=sceneA(t);
+ else if(t<3.15){ // transition 1: diagonal colour bands slide across, revealing scene B
+   const p=pr(t,2.45,3.15); const under=p<.5?sceneA(t):sceneB(t-3.0);
+   const cols=['#1b1a1b','#e8461e','#ffc43d','#fff4e8'];let bands='';
+   for(let i=0;i<4;i++){const q=eio(cl(p*1.6-i*.12,0,1)); const x=-1500+q*(3000);bands+='<g transform="translate('+x+',0) skewX(-18)"><rect x="'+(i*320)+'" y="-100" width="330" height="2200" fill="'+cols[i]+'"/></g>';}
+   w=under+bands;
+ } else if(t<4.9) w=sceneB(t-3.0);
+ else if(t<5.6){ // transition 2: iris close then open on scene C
+   const p=pr(t,4.9,5.6); const r=p<.5?(1-eio(p*2))*1500:eio((p-.5)*2)*1500; const sc=p<.5?sceneB(t-3.0):sceneC(t-5.2);
+   w='<defs><clipPath id="iris"><circle cx="540" cy="960" r="'+Math.max(1,r)+'"/></clipPath></defs><rect width="1080" height="1920" fill="#1b1a1b"/><g clip-path="url(#iris)">'+sc+'</g>';
+ } else w=sceneC(Math.max(0,t-5.2));
+ const z=1+.05*Math.sin(t*.7);
+ document.getElementById('sc').innerHTML=MG.cam(w,t,540,960,z,0,0)+MG.overlay(t);
+};
+window.render(0);
+</script></body></html>

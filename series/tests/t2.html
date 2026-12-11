@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>test</title><style>
+@font-face{font-family:Lalezar;src:url(../fonts/lalezar-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:900;src:url(../fonts/cairo-latin-900-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}#stage{position:absolute;inset:0}svg{position:absolute;inset:0}
+</style><script src="../engine/lib.js"></script><script src="../engine/scenes.js"></script><script src="../engine/kit.js"></script><script src="../engine/story.js"></script><script src="../engine/mg.js"></script></head><body><script>
+Story.init({dur:7,scenes:[],caps:[]});
+document.getElementById('defs').insertAdjacentHTML('beforeend',MG.grainDefs+'<filter id="b6"><feGaussianBlur stdDeviation="7"/></filter><filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b9"><feGaussianBlur stdDeviation="10"/></filter>');
+const {spring,pr,eo,eio,cl}=MG;
+const person=SC.person, cart=SC.cart;
+window.render=t=>{
+ // world scroll: constant until 3.0 s then decelerates to stop
+ const sp=520; const stopT=3.0; const camX=t<stopT?t*sp:stopT*sp+ (sp*.35)*(1-Math.exp(-(t-stopT)*5))/5*5*.18;
+ const mod=(a,m)=>((a%m)+m)%m;
+ let w=SC.sky('#ff9f4a','#ffe9bf').replace(/skyg/g,'skyq');
+ w+='<circle cx="820" cy="420" r="150" fill="#fff3b0" opacity=".9"/>';
+ w+='<g filter="url(#b9)">'+SC.skyline(1500-mod(camX*.12,1500),1250,'#d9a77a',3,false)+'</g>';
+ w+='<g filter="url(#b6)">'+SC.skyline(1500-mod(camX*.28,1500),1340,'#c98f64',9,false)+'</g>';
+ w+='<g filter="url(#b3)">'+SC.skyline(1500-mod(camX*.5,1500),1430,'#a9764f',14,false)+'</g>';
+ w+=SC.ground(1500,'#3b3b46','#d8d8e0');
+ // dashes move with the ground
+ w+='<path d="M0,1700 H1080" stroke="#3b3b46" stroke-width="12"/>';
+ for(let i=0;i<8;i++){const x=mod(i*260-camX*1.0,2080)-200;w+='<rect x="'+x+'" y="1698" width="130" height="10" fill="#d8d8e0"/>';}
+ // mid layer lamp posts
+ for(let i=0;i<4;i++){const x=mod(i*520-camX*.8,2080)-200;w+='<rect x="'+x+'" y="900" width="16" height="600" fill="#2a2a33" stroke="#1b1a1b" stroke-width="5"/><circle cx="'+(x+8)+'" cy="890" r="30" fill="#ffd27a" stroke="#1b1a1b" stroke-width="6"/>';}
+ // character + cart
+ const walking=t<stopT, nx=430, ny=1560;
+ let lean=0,sx=1,sy=1,jy=0;
+ if(t>=stopT&&t<3.45){const q=pr(t,stopT,3.45);lean=-7*Math.sin(q*Math.PI);}        // skid / lean back
+ if(t>=3.45&&t<3.75){const q=pr(t,3.45,3.75);sy=1-.2*eio(q);sx=1+.14*eio(q);}        // crouch (anticipation)
+ if(t>=3.75&&t<4.5){const q=(t-3.75)/.75;jy=-Math.sin(q*Math.PI)*340;const st=Math.sin(q*Math.PI);sy=1+.14*st;sx=1-.08*st;}
+ if(t>=4.5&&t<4.9){const r=t-4.5;const b=Math.exp(-r*10)*Math.cos(r*28);sy=1-.22*b;sx=1+.16*b;}
+ const mood=t<4.5?'happy':'fire';
+ const cartX=700+(t>=stopT?64*(1-Math.exp(-(t-stopT)*4)):0)+(t<.5?(.5-t)*600:0);
+ w+=cart(cartX,1500,1.25,{t,rot:camX*.4,steam:t>stopT});
+ // handle tie
+ const bob=walking?Math.abs(Math.sin(t*10))*10:0;
+ w+='<g transform="translate('+nx+','+(ny+jy)+') rotate('+lean+') scale('+sx+','+sy+')">'+person(0,0,1.7,{notch:true,walk:walking?t*10:null,bob:-bob,aR:t>=4.5?[155,25]:[85,15],aL:t>=4.5?[155,25]:[10,0]})+'</g>';
+ w+=MG.dust(nx-30,1560,t,4.5,9)+MG.ring(t,4.5,nx,1560,'#fff',460)+MG.dust(nx-60,1560,t,stopT,6);
+ // speed lines while walking
+ if(walking){for(let i=0;i<9;i++){const x=mod(i*190-t*1400,1500)-200,y=1000+(i*131)%520;w+='<rect x="'+x+'" y="'+y+'" width="'+(160+(i%3)*60)+'" height="6" rx="3" fill="#fff" opacity=".35"/>';}}
+ // foreground blurred bushes (fast layer)
+ w+='<g filter="url(#b6)" opacity=".9">';for(let i=0;i<4;i++){const x=mod(i*640-camX*1.7,2560)-300;w+='<ellipse cx="'+x+'" cy="1900" rx="260" ry="150" fill="#1f3a2a"/>';}w+='</g>';
+ // words
+ w+=MG.word('كملت',540,640,t,4.7,{size:300,rot:-6,rest:-2,fill:'#ffe082'});
+ const z=(t<4.5?1.07+.03*Math.sin(t):1.07)+(t>4.5?.18*eo(pr(t,4.5,7)):0), cxm=540+(t>4.5?(nx-540)*eo(pr(t,4.5,7))*.6:0), cym=960+(t>4.5?260*eo(pr(t,4.5,7)):0);
+ const shake=(t>4.5&&t<4.75)?10:0;
+ document.getElementById('sc').innerHTML=MG.cam(w,t,cxm,cym,z,0,shake)+MG.overlay(t);
+ NB.setHero(mood,t);document.getElementById('tear').setAttribute('opacity',0);
+};
+window.render(0);
+</script></body></html>
