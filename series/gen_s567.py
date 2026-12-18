@@ -69,13 +69,29 @@ CAP7={
 'e7_5':[('محتاجة حاجة؟','#fff',100,240,0,.55),('نساعدك؟','#ffc43d',110,240,.58,1)],
 'e7_6':[('لما الشرطة والحي<br>يجوا يرفعوا العربية','#fff',80,230,0,.6),('السكان بيقفوا جنبنا','#ffc43d',84,230,.62,1)],
 }
-CAP={}; CAP.update(CAP5); CAP.update(CAP6); CAP.update(CAP7)
+CAP={}
+
+# ---------------- EPISODE 8 : الكواليتي ----------------
+SCN['e8_1']=("'happy'","(()=>{let ic='';const items=[()=>tow(0,60,.42,{t}),()=>cross(0,0,1.3),()=>`<circle r=\"70\" fill=\"#fff\" stroke=\"#1b1a1b\" stroke-width=\"9\"/><path d=\"M-22,-48 L22,-48 L22,-22 L48,-22 L48,22 L22,22 L22,48 L-22,48 L-22,22 L-48,22 L-48,-22 L-22,-22Z\" fill=\"#2fb35f\"/>`,()=>`<g transform=\"scale(1.1)\">${tri(0,0,1.2,0)}</g>`];for(let i=0;i<8;i++){const p=((l*.35+i/8)%1),ang=i*.8+l*.4,r=300+p*520;ic+=`<g transform=\"translate(${540+Math.cos(ang)*r*.9},${900+Math.sin(ang)*r*.8}) scale(${1-p*.5})\" opacity=\"${1-p}\">${items[i%4]()}</g>`}return cam(1+.04*pr(l,0,3.5),540,1100,street(t,DUSK,0)+ic+cart(300,1500,1.3,{t,rot:0})+N(610,1560,1.7,{aR:[20,0],aL:[20,0],face:'smile',look:0,bob:Math.sin(l*3)*3}))})()")
+SCN['e8_2']=("'fire'","(()=>{const sz=ease.out(pr(l,0,.8)),steam=[0,1,2,3].map(i=>{const p=((l*.8+i/4)%1);return `<circle cx=\"${420+i*80+Math.sin(l*4+i)*18}\" cy=\"${900-p*260}\" r=\"${26+p*30}\" fill=\"#fff\" opacity=\"${.55*(1-p)}\"/>`}).join('');let st='';for(let i=0;i<5;i++){const p=popv(l,1.2+i*.28);if(p>0)st+=`<path transform=\"translate(${250+i*145},520) scale(${p*1.2})\" d=\"M0,-40 L12,-12 L42,-12 L18,8 L26,38 L0,20 L-26,38 L-18,8 L-42,-12 L-12,-12Z\" fill=\"#ffc43d\" stroke=\"#1b1a1b\" stroke-width=\"7\" stroke-linejoin=\"round\"/>`}return `<rect width=\"1080\" height=\"1920\" fill=\"#2a1b14\"/>`+`<rect y=\"1020\" width=\"1080\" height=\"900\" fill=\"#3b3b44\"/><rect y=\"1014\" width=\"1080\" height=\"14\" fill=\"#1b1a1b\"/>`+`<g transform=\"translate(540,1000) scale(${sz*1.15})\"><ellipse cx=\"0\" cy=\"-30\" rx=\"340\" ry=\"96\" fill=\"#6b3a22\" stroke=\"#1b1a1b\" stroke-width=\"14\"/><ellipse cx=\"0\" cy=\"-50\" rx=\"320\" ry=\"80\" fill=\"#8a4a2b\"/>${[-200,-100,0,100,200].map(x=>`<path d=\"M${x-40},-98 L${x+40},-26\" stroke=\"#3a1c10\" stroke-width=\"14\" stroke-linecap=\"round\"/>`).join('')}</g>`+steam+st+N(880,1860,1.4,{aR:[120+Math.sin(l*8)*10,70],aL:[30,10],face:'smile',look:-1,bob:Math.sin(l*5)*3})+sparkle(300,760,34,l*80)+sparkle(760,700,28,-l*70)})()")
+SCN['e8_3']=("'happy'","(()=>{const w=ease.io(pr(l,1.2,3.0))*1080;return street(t,DAY,0)+cart(250,1500,1.3,{t,rot:0})+N(520,1560,1.6,{aR:[150,20],face:'smile'})+`<g clip-path=\"inset(0 0 0 ${1080-w}px)\"><rect width=\"1080\" height=\"1920\" fill=\"#f0d9b5\"/><rect y=\"1380\" width=\"1080\" height=\"540\" fill=\"#b07a4a\"/><rect x=\"110\" y=\"420\" width=\"300\" height=\"380\" rx=\"12\" fill=\"#8fc4e8\" stroke=\"#1b1a1b\" stroke-width=\"12\"/><path d=\"M260,420 L260,800 M110,610 L410,610\" stroke=\"#1b1a1b\" stroke-width=\"10\"/><rect x=\"650\" y=\"480\" width=\"280\" height=\"210\" fill=\"#e8461e\" stroke=\"#1b1a1b\" stroke-width=\"12\"/><rect x=\"110\" y=\"1160\" width=\"860\" height=\"60\" fill=\"#8a5a2b\" stroke=\"#1b1a1b\" stroke-width=\"10\"/><rect x=\"170\" y=\"1220\" width=\"40\" height=\"320\" fill=\"#8a5a2b\" stroke=\"#1b1a1b\" stroke-width=\"8\"/><rect x=\"870\" y=\"1220\" width=\"40\" height=\"320\" fill=\"#8a5a2b\" stroke=\"#1b1a1b\" stroke-width=\"8\"/><g transform=\"translate(540,1140) scale(.28)\">${NB.burger()}</g>${crowdP(780,1330,1.5,1,{face:'smile',aR:[90,30],bob:Math.sin(l*4)*3})}</g>`})()")
+SCN['e8_4']=("'happy'","(()=>{let b='';for(let i=0;i<4;i++){const p=popv(l,.3+i*.7),x=170+i*250;b+=`<g transform=\"translate(${x-70},1020) scale(${p*.32})\">${NB.burger()}</g>`;if(p>.9&&i<3)b+=`<text x=\"${x+125}\" y=\"1120\" text-anchor=\"middle\" font-size=\"90\" font-weight=\"900\" fill=\"#fff\" stroke=\"#1b1a1b\" stroke-width=\"10\" paint-order=\"stroke\" font-family=\"CairoL\">=</text>`;if(p>.9)b+=tick(x,820,popv(l,.5+i*.7)*.9)}const sun=l*1.1;return `<rect width=\"1080\" height=\"1920\" fill=\"#243349\"/>`+`<g transform=\"translate(${540+Math.cos(sun*3-1.6)*380},${520-Math.sin(sun*3-1.6)*160})\"><circle r=\"80\" fill=\"${Math.sin(sun*3-1.6)>0?'#ffe082':'#dfe6f5'}\" stroke=\"#1b1a1b\" stroke-width=\"9\"/></g>`+SC.ground(1300,'#34343f','#d8d8e0')+b+N(540,1860,1.5,{aR:[110,60],face:'smile',look:0,bob:Math.sin(l*4)*3})})()")
+CAP8={
+'e8_1':[('ووسط كل المشاكل دي','#fff',84,240,0,1)],
+'e8_2':[('أعلى كواليتي','#fff',110,240,0,.55),('وبالذات في اللحمة','#ffc43d',96,240,.58,1)],
+'e8_3':[('زي ما بياكل في البيت','#ffc43d',96,240,0,1)],
+'e8_4':[('الطعم يفضل زي الأول','#fff',90,240,0,.6),('في كل مرة','#ffc43d',110,240,.62,1)],
+}
+CAP.update(CAP8)
+
+CAP.update(CAP5); CAP.update(CAP6); CAP.update(CAP7)
 for k in list(CAP):
     pass
-TEASE={'e5_8':'والصحة؟<br>في الحلقة الجاية','e6_6':'والسكان؟<br>في الحلقة الجاية','e7_7':'والحكاية<br>بتكبر...'}
+TEASE={'e8_5':'والطعم؟<br>في الحلقة الجاية','e5_8':'والصحة؟<br>في الحلقة الجاية','e6_6':'والسكان؟<br>في الحلقة الجاية','e7_7':'والحكاية<br>بتكبر...'}
 Q="'happy'","K.question(t,l)"
 EPS={5:{'n':5,'lines':['e5_1','e5_2','e5_3','e5_4','e5_5','e5_6','e5_7','e5_8'],'scenes':[('e5_1',['e5_1']),('e5_2',['e5_2']),('e5_3',['e5_3']),('e5_4',['e5_4']),('e5_5',['e5_5']),('e5_6',['e5_6']),('e5_7',['e5_7']),(None,['e5_8'])]},
      6:{'n':6,'lines':['e6_1','e6_2','e6_3','e6_4','e6_5','e6_6'],'scenes':[('e6_1',['e6_1']),('e6_2',['e6_2']),('e6_3',['e6_3']),('e6_4',['e6_4']),('e6_5',['e6_5']),(None,['e6_6'])]},
      7:{'n':7,'lines':['e7_1','e7_2','e7_3','e7_4','e7_5','e7_6','e7_7'],'scenes':[('e7_1',['e7_1']),('e7_2',['e7_2']),('e7_3',['e7_3']),('e7_4',['e7_4']),('e7_5',['e7_5']),('e7_6',['e7_6']),(None,['e7_7'])]}}
+EPS[8]={'n':8,'lines':['e8_1','e8_2','e8_3','e8_4','e8_5'],'scenes':[('e8_1',['e8_1']),('e8_2',['e8_2']),('e8_3',['e8_3']),('e8_4',['e8_4']),(None,['e8_5'])]}
 PRE=PRE2
 exec(loop)
